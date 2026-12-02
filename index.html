@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Patoma89 App Center — Suite Pulse y Suite Scope para Windows x64. Apps 100% local-first, 0% telemetría y descargas directas desde GitHub Releases." />
+  <title>Patoma89 App Center — Suite Pulse &amp; Suite Scope</title>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0b0e14;
+      --bg-elev: #121722;
+      --card: #151b28;
+      --card-hover: #1a2233;
+      --border: #252f42;
+      --text: #eef2f8;
+      --muted: #9aa7bd;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-fg: #ffffff;
+      --secondary: #1e2738;
+      --secondary-fg: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --accent-1: #38bdf8;
+      --accent-2: #a78bfa;
+      --accent-3: #34d399;
+      --accent-4: #fbbf24;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      --backdrop: rgba(7, 10, 16, 0.78);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --bg-elev: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --border: #dde3ee;
+      --text: #0f172a;
+      --muted: #556278;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-fg: #ffffff;
+      --secondary: #eef2f7;
+      --secondary-fg: #1e293b;
+      --success: #059669;
+      --warning: #d97706;
+      --accent-1: #0284c7;
+      --accent-2: #7c3aed;
+      --accent-3: #059669;
+      --accent-4: #d97706;
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      --backdrop: rgba(15, 23, 42, 0.48);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 32px 24px 48px;
+        gap: 24px;
+      }
+    }
+
+    .surface-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    /* Header */
+    .header {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .header {
+        padding: 24px;
+      }
+    }
+
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .header-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .profile-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .avatar-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-row h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 640px) {
+      .title-row h1 {
+        font-size: 24px;
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+
+    .pill-dot.loading {
+      background: var(--warning);
+    }
+
+    .bio-text {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 640px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-icon {
+      padding: 9px 11px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 820px) {
+      .filter-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .category-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .category-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn:hover {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 220px;
+      min-width: 200px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input,
+    .suite-select {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input {
+      padding-left: 36px;
+    }
+
+    .search-input:focus,
+    .suite-select:focus {
+      border-color: var(--primary);
+    }
+
+    .suite-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .suite-wrap label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .suite-select {
+      width: auto;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* 2x2 Balanced Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .apps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .app-card:hover {
+      border-color: var(--primary);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .suite-tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .ver-tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      border: 1px solid var(--border);
+    }
+
+    .app-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .app-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-identity h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .app-submeta {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .app-desc {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .stack-chip {
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .card-actions {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-actions .btn {
+      flex: 1 1 0;
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 44px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-state h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--backdrop);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      .modal-overlay {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px 18px 0 0;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .modal-panel {
+        border-radius: 18px;
+      }
+    }
+
+    .modal-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .modal-header-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .modal-tagline {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .modal-meta {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .modal-body {
+      padding: 18px 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .preview-box {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .modal-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-ext-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .modal-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .section-label {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .highlights-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .highlights-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .highlights-list .check-icon {
+      color: var(--success);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .dl-row {
+      padding: 14px;
+      border-radius: 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .dl-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .dl-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .dl-detail {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .changelog-card {
+      padding: 14px;
+      border-radius: 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .changelog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .changelog-ver {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .changelog-date {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .changelog-notes {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 60;
+      max-width: 340px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .toast-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .toast-msg {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header con Perfil de GitHub -->
+    <header class="surface-card header">
+      <div class="header-top">
+        <div class="profile-block">
+          <div class="avatar-wrap" id="avatar-wrap">
+            <img
+              id="gh-avatar"
+              src="https://avatars.githubusercontent.com/u/66168934?v=4"
+              alt="Avatar de Patoma89"
+            />
+          </div>
+          <div style="min-width: 0;">
+            <div class="title-row">
+              <h1 id="gh-display-name">Patoma89</h1>
+              <span id="app-count-badge" class="pill">4 apps</span>
+              <span id="sync-badge" class="pill" title="Estado de sincronización con GitHub Releases">
+                <span id="sync-dot" class="pill-dot loading"></span>
+                <span id="sync-text">Sincronizando GitHub…</span>
+              </span>
+            </div>
+            <p id="gh-bio" class="bio-text">
+              Suite Pulse &amp; Suite Scope para Windows x64 — Apps 100% local-first, 0% telemetría y descargas directas desde GitHub Releases.
+            </p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="refresh-btn" type="button" class="btn" title="Actualizar versiones desde GitHub API">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+            <span>Refrescar</span>
+          </button>
+
+          <button id="theme-toggle" type="button" class="btn btn-icon" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+            <svg id="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" /><path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" /><path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+
+          <a
+            id="gh-profile-link"
+            href="https://github.com/Patoma89"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+              <path d="M9 18c-4.51 2-5-2-7-2" />
+            </svg>
+            <span>@Patoma89</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Filtros y búsqueda -->
+      <div class="filter-bar">
+        <div id="category-filters" class="category-pills" role="tablist" aria-label="Categorías"></div>
+
+        <div class="controls-right">
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Buscar app, función o stack..."
+              aria-label="Buscar aplicaciones"
+              class="search-input"
+            />
+          </div>
+
+          <div class="suite-wrap">
+            <label for="suite-select">Suite:</label>
+            <select id="suite-select" class="suite-select">
+              <option value="Todas">Todas las suites</option>
+              <option value="Suite Pulse">Suite Pulse</option>
+              <option value="Suite Scope">Suite Scope</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Catálogo -->
+    <main>
+      <div id="apps-grid" class="apps-grid"></div>
+
+      <div id="empty-state" class="surface-card empty-state hidden">
+        <h2>No hay apps que coincidan con tu búsqueda</h2>
+        <p>Probá con otra palabra clave, categoría o suite.</p>
+        <button id="clear-filters-btn" type="button" class="btn btn-primary">Limpiar filtros</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      Patoma89 App Center • Catálogo estático 0% telemetría conectado a GitHub Releases API
+    </footer>
+  </div>
+
+  <!-- Modal de detalle -->
+  <div id="app-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <div id="modal-icon" class="app-icon-box"></div>
+          <div style="min-width: 0;">
+            <div class="title-row">
+              <h2 id="modal-title"></h2>
+              <span id="modal-version" class="ver-tag"></span>
+              <span id="modal-suite" class="suite-tag"></span>
+            </div>
+            <p id="modal-tagline" class="modal-tagline"></p>
+            <div id="modal-meta" class="modal-meta"></div>
+          </div>
+        </div>
+        <button id="modal-close" type="button" class="btn btn-icon" aria-label="Cerrar detalle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="preview-box">
+          <div id="modal-preview"></div>
+        </div>
+
+        <div class="modal-links-row">
+          <div id="modal-links" class="modal-ext-links"></div>
+          <a id="modal-primary-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary"></a>
+        </div>
+
+        <div id="modal-tabs" class="modal-tabs" role="tablist"></div>
+        <div id="modal-tab-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span style="color: var(--success); margin-top: 2px; flex-shrink: 0;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+    </span>
+    <div style="min-width: 0;">
+      <p id="toast-title" class="toast-title"></p>
+      <p id="toast-message" class="toast-msg"></p>
+    </div>
+  </div>
+
+  <script>
+    const GITHUB_USER = 'Patoma89';
+    const CACHE_KEY = 'patoma89_app_center_cache_v1';
+    const CACHE_TTL_MS = 15 * 60 * 1000;
+    const THEME_KEY = 'patoma89_app_center_theme';
+
+    // Configuracion base de las 4 apps (NetPulse integrada en TuningPulse)
+    const APPS_CONFIG = [
+      {
+        id: 'tuningpulse',
+        repo: 'tunigpulse',
+        name: 'TuningPulse',
+        suite: 'Suite Pulse',
+        category: 'Sistema & Red',
+        platform: 'Windows x64',
+        version: 'v1.3.5',
+        sizeLabel: '4.1 MB Setup',
+        updated: '02 Dic 2026',
+        license: '0% telemetría • Reversible',
+        accentVar: '--accent-1',
+        webUrl: 'https://patoma89.github.io/tunigpulse/',
+        primaryDownloadUrl: 'https://github.com/Patoma89/tunigpulse/releases/download/v1.3.5/TunigPulse_1.3.5_x64-setup.exe',
+        primaryDownloadLabel: 'Descargar Setup',
+        shortDesc: 'Optimizador Hardware-Aware, Benchmark v3 y diagnóstico de red integrado (NetPulse) para Windows. Cero humo, 100% reversible.',
+        tagline: 'Tauri v2 + Rust + React: tweaking reversible, benchmarking DX12/CPU/NVMe, watchdog térmico y suite de red integrada.',
+        stack: ['Rust', 'Tauri v2', 'React', 'NetPulse integrado'],
+        highlights: [
+          'Optimizador Hardware-Aware 100% reversible con perfiles seguros para Windows 10/11.',
+          'Diagnóstico de red integrado (NetPulse): latencia, MTR, auditoría CGNAT/MTU y modo Discord.',
+          'Benchmark Engine v3 (GPU DX12 45% + CPU 30% + RAM 15% + SSD 10%) con Win32 HighQoS.',
+          'Watchdog térmico en bandeja para CPU y múltiples unidades NVMe, con 0% telemetría.'
+        ],
+        downloads: [
+          {
+            label: 'Instalador Windows (.exe)',
+            detail: 'TunigPulse_1.3.5_x64-setup.exe',
+            size: '4.1 MB',
+            url: 'https://github.com/Patoma89/tunigpulse/releases/download/v1.3.5/TunigPulse_1.3.5_x64-setup.exe'
+          },
+          {
+            label: 'Portable Windows (.exe)',
+            detail: 'tunigpulse-portable-v1.3.5.exe',
+            size: '18.1 MB',
+            url: 'https://github.com/Patoma89/tunigpulse/releases/download/v1.3.5/tunigpulse-portable-v1.3.5.exe'
+          }
+        ],
+        changelog: [
+          {
+            ver: 'v1.3.5',
+            date: '02 Dic 2026',
+            notes: [
+              'Fix en "Desactivar Anuncios del Menú Inicio y Widgets" para Windows 11 23H2/24H2.',
+              'Apagado completo de ContentDeliveryManager y Start_IrisRecommendations con feedback inline.'
+            ]
+          },
+          {
+            ver: 'v1.3.4',
+            date: '02 Dic 2026',
+            notes: [
+              'Hardening con timeouts seguros en PowerShell (45s / 120s) y CSP estricta en WebView2.',
+              'Watchdog térmico en bandeja ampliado para CPU y unidades NVMe.'
+            ]
+          },
+          {
+            ver: 'v1.3.3',
+            date: '01 Dic 2026',
+            notes: [
+              'Benchmark Engine v3 congelado (GPU DX12 + CPU + RAM + SSD) con mediana de 3 pasadas y Win32 HighQoS.'
+            ]
+          }
+        ],
+        iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6"/><path d="M6 20V10"/><path d="M18 20V4"/><path d="M3 20h18"/></svg>'
+      },
+      {
+        id: 'mediapulse',
+        repo: 'mediapulse',
+        name: 'MediaPulse',
+        suite: 'Suite Pulse',
+        category: 'Multimedia',
+        platform: 'Windows x64',
+        version: 'v1.1.3',
+        sizeLabel: '60.1 MB Setup',
+        updated: '01 Dic 2026',
+        license: 'MIT • 0% telemetría',
+        accentVar: '--accent-2',
+        webUrl: 'https://patoma89.github.io/mediapulse/',
+        primaryDownloadUrl: 'https://github.com/Patoma89/mediapulse/releases/download/v1.1.3/MediaPulse-v1.1.3-Setup.exe',
+        primaryDownloadLabel: 'Descargar Setup',
+        shortDesc: 'Conversor de video y audio 100% local-first con FFmpeg incluido y aceleración GPU NVENC/AMF/QSV.',
+        tagline: 'Presets exactos para Discord 10/25 MB, WhatsApp y remux MKV a MP4 para Smart TV.',
+        stack: ['Go', 'Wails', 'FFmpeg', 'NVENC / AMF / QSV'],
+        highlights: [
+          '100% local-first con FFmpeg integrado y 0% telemetría.',
+          'Aceleración por hardware GPU compatible con NVIDIA NVENC, AMD AMF e Intel QSV.',
+          'Presets listos para Discord (10 MB / 25 MB), WhatsApp y Smart TV.',
+          'Remux ultrarrápido de MKV a MP4 sin recodificar cuando el códec es compatible.'
+        ],
+        downloads: [
+          {
+            label: 'Instalador Windows (.exe)',
+            detail: 'MediaPulse-v1.1.3-Setup.exe',
+            size: '60.1 MB',
+            url: 'https://github.com/Patoma89/mediapulse/releases/download/v1.1.3/MediaPulse-v1.1.3-Setup.exe'
+          },
+          {
+            label: 'Portable ZIP (.zip)',
+            detail: 'MediaPulse-v1.1.3-win64-portable.zip',
+            size: '83.9 MB',
+            url: 'https://github.com/Patoma89/mediapulse/releases/download/v1.1.3/MediaPulse-v1.1.3-win64-portable.zip'
+          },
+          {
+            label: 'Checksums SHA-256 (.txt)',
+            detail: 'SHA256SUMS.txt',
+            size: '281 B',
+            url: 'https://github.com/Patoma89/mediapulse/releases/download/v1.1.3/SHA256SUMS.txt'
+          }
+        ],
+        changelog: [
+          {
+            ver: 'v1.1.3',
+            date: '01 Dic 2026',
+            notes: ['Release v1.1.3 con actualización de compilado y checksums SHA-256 verificados.']
+          },
+          {
+            ver: 'v1.1.2',
+            date: '01 Dic 2026',
+            notes: ['Ajustes incrementales en empaquetado Setup y Portable win64.']
+          },
+          {
+            ver: 'v1.1.1',
+            date: '01 Dic 2026',
+            notes: ['Mejoras de estabilidad en cola de conversión y detección de GPU.']
+          }
+        ],
+        iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>'
+      },
+      {
+        id: 'steamscope',
+        repo: 'SteamScope',
+        name: 'SteamScope',
+        suite: 'Suite Scope',
+        category: 'Gaming',
+        platform: 'Windows x64',
+        version: 'v3.0.2',
+        sizeLabel: '35.9 MB Setup',
+        updated: '02 Dic 2026',
+        license: 'Windows x64 • Auto-update SHA-256',
+        accentVar: '--accent-3',
+        webUrl: null,
+        primaryDownloadUrl: 'https://github.com/Patoma89/SteamScope/releases/download/v3.0.2/SteamScope_v3.0.2_Setup.exe',
+        primaryDownloadLabel: 'Descargar Setup',
+        shortDesc: 'Monitor de precios Steam en USD/ARS Tarjeta y Cripto con Watchlist, Changuito y rebajas ATL.',
+        tagline: 'Interfaz GPU Edge WebView2 a 60 FPS con Centro de Mando Bento, Dólar unificado y Comparador 1v1.',
+        stack: ['Python', 'Edge WebView2', 'DolarAPI', 'SHA-256 Updater'],
+        highlights: [
+          'Centro de Mando Bento en 3 columnas: Watchlist (hasta 20 juegos), Top 5 Más Jugados y Próximo Evento Steam.',
+          'Cotización Dólar unificada (DolarAPI + respaldos CriptoYa y Bluelytics) con cálculo USD, ARS Tarjeta y ARS Cripto.',
+          'Changuito con presupuesto, cálculo de ahorro y botón Copiar Resumen en 1 clic.',
+          'Auto-actualizador blindado con verificación criptográfica SHA-256 y poda automática de caché.'
+        ],
+        downloads: [
+          {
+            label: 'Instalador Windows (.exe)',
+            detail: 'SteamScope_v3.0.2_Setup.exe',
+            size: '35.9 MB',
+            url: 'https://github.com/Patoma89/SteamScope/releases/download/v3.0.2/SteamScope_v3.0.2_Setup.exe'
+          }
+        ],
+        changelog: [
+          {
+            ver: 'v3.0.2',
+            date: '02 Dic 2026',
+            notes: [
+              'Auto-actualizador blindado con verificación SHA-256 y elevación UAC automática.',
+              'Poda automática de caché de portadas (tope 120 MB / 45 días) y botón Copiar Resumen en el Changuito.'
+            ]
+          },
+          {
+            ver: 'v3.0.1',
+            date: '25 Nov 2026',
+            notes: [
+              'Centro de Mando Bento en 3 columnas simétricas + botón rápido de rebajas ATL.',
+              'Dólar unificado en una sola petición con TTL de 30 min.'
+            ]
+          },
+          {
+            ver: 'v3.0.0',
+            date: '24 Nov 2026',
+            notes: [
+              'Nueva interfaz GPU Edge WebView2 (Obsidian Glassmorphism) a 60 FPS, Spotlight Ctrl+K y Comparador 1v1.'
+            ]
+          }
+        ],
+        iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>'
+      },
+      {
+        id: 'tarkovscope',
+        repo: 'TarkovScope',
+        name: 'TarkovScope (TTC)',
+        suite: 'Suite Scope',
+        category: 'Gaming',
+        platform: 'Windows x64',
+        version: 'v2.1.1',
+        sizeLabel: '226.0 MB Setup',
+        updated: '02 Dic 2026',
+        license: 'Windows x64 • PvE & PvP',
+        accentVar: '--accent-4',
+        webUrl: null,
+        primaryDownloadUrl: 'https://github.com/Patoma89/TarkovScope/releases/download/v2.1.1/TTC_Setup_v2.1.1.exe',
+        primaryDownloadLabel: 'Descargar Setup',
+        shortDesc: 'Tactical Tarkov Companion: Spawns LIVE de Bosses, Gunsmith Studio, Mapas 2D y Checklist Pre-Raid.',
+        tagline: 'Asistente táctico nativo (<1 ms) para operadores de Escape from Tarkov (PvE y PvP).',
+        stack: ['Python', 'Edge WebView2', 'tarkov.dev', 'Windows x64'],
+        highlights: [
+          'Spawns LIVE automáticos de Bosses (PvE / PvP) con tasas reales por mapa y night-factory.',
+          'Gunsmith Studio & Modding interactivo con cálculo balístico en vivo (ergonomía y retroceso).',
+          'Checklist Pre-Raid persistente + atajo global Ctrl+Alt+T y botón Pin para segundo monitor.',
+          '6 Skins en 1 ms, idioma ES/EN en vivo y Visor Lightbox para Traders LL1–LL4 y Mapas 2D.'
+        ],
+        downloads: [
+          {
+            label: 'Instalador Windows (.exe)',
+            detail: 'TTC_Setup_v2.1.1.exe',
+            size: '226.0 MB',
+            url: 'https://github.com/Patoma89/TarkovScope/releases/download/v2.1.1/TTC_Setup_v2.1.1.exe'
+          }
+        ],
+        changelog: [
+          {
+            ver: 'v2.1.1',
+            date: '02 Dic 2026',
+            notes: [
+              'Spawns LIVE automáticos de Bosses (PvE / PvP) desde eftboss.com / json.tarkov.dev.',
+              'Soporte para night-factory y tasas reales en Bosses y Mapas 2D.'
+            ]
+          },
+          {
+            ver: 'v2.1.0',
+            date: '25 Nov 2026',
+            notes: [
+              'Checklist Pre-Raid persistente en Centro de Mando con ítems personalizados.',
+              'Atajo global de Windows Ctrl+Alt+T y botón Pin sobre el juego.'
+            ]
+          },
+          {
+            ver: 'v2.0.0',
+            date: '20 Nov 2026',
+            notes: [
+              'Nueva interfaz GPU Edge WebView2 + Glassmorphism a 60 FPS, 6 Skins y pestaña Kord Breach.'
+            ]
+          }
+        ],
+        iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="3" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="2"/></svg>'
+      }
+    ];
+
+    const CATEGORIES = ['Todas', 'Sistema & Red', 'Multimedia', 'Gaming'];
+
+    const state = {
+      apps: JSON.parse(JSON.stringify(APPS_CONFIG)),
+      query: '',
+      category: 'Todas',
+      suite: 'Todas',
+      selectedAppId: null,
+      modalTab: 'resumen'
+    };
+
+    const avatarEl = document.getElementById('gh-avatar');
+    const avatarWrap = document.getElementById('avatar-wrap');
+    const displayNameEl = document.getElementById('gh-display-name');
+    const bioEl = document.getElementById('gh-bio');
+    const profileLinkEl = document.getElementById('gh-profile-link');
+    const syncDot = document.getElementById('sync-dot');
+    const syncText = document.getElementById('sync-text');
+    const refreshBtn = document.getElementById('refresh-btn');
+    const themeToggleBtn = document.getElementById('theme-toggle');
+
+    const searchInput = document.getElementById('search-input');
+    const categoryFiltersEl = document.getElementById('category-filters');
+    const suiteSelect = document.getElementById('suite-select');
+    const appsGrid = document.getElementById('apps-grid');
+    const emptyState = document.getElementById('empty-state');
+    const clearFiltersBtn = document.getElementById('clear-filters-btn');
+    const countBadge = document.getElementById('app-count-badge');
+
+    const modalEl = document.getElementById('app-modal');
+    const modalClose = document.getElementById('modal-close');
+    const modalIcon = document.getElementById('modal-icon');
+    const modalTitle = document.getElementById('modal-title');
+    const modalVersion = document.getElementById('modal-version');
+    const modalSuite = document.getElementById('modal-suite');
+    const modalTagline = document.getElementById('modal-tagline');
+    const modalMeta = document.getElementById('modal-meta');
+    const modalPreview = document.getElementById('modal-preview');
+    const modalLinks = document.getElementById('modal-links');
+    const modalPrimaryLink = document.getElementById('modal-primary-link');
+    const modalTabs = document.getElementById('modal-tabs');
+    const modalTabBody = document.getElementById('modal-tab-body');
+
+    const toastEl = document.getElementById('toast');
+    const toastTitle = document.getElementById('toast-title');
+    const toastMessage = document.getElementById('toast-message');
+    let toastTimer = null;
+
+    const downloadIconSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+    const externalIconSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+
+    avatarEl.addEventListener('error', () => {
+      avatarWrap.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+    });
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      const preferred = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', preferred);
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem(THEME_KEY, next);
+    });
+
+    function showToast(title, message) {
+      toastTitle.textContent = title;
+      toastMessage.textContent = message;
+      toastEl.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('hidden');
+      }, 3200);
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return 'N/D';
+      if (bytes < 1024) return `${bytes} B`;
+      const mb = bytes / (1024 * 1024);
+      if (mb >= 1) return `${mb.toFixed(1)} MB`;
+      return `${(bytes / 1024).toFixed(1)} KB`;
+    }
+
+    function formatDateEs(iso) {
+      if (!iso) return '';
+      try {
+        const d = new Date(iso);
+        const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${day} ${months[d.getMonth()]} ${d.getFullYear()}`;
+      } catch (_) {
+        return iso;
+      }
+    }
+
+    function classifyAssetLabel(filename) {
+      const lower = filename.toLowerCase();
+      if (lower.includes('sha256')) return 'Checksums SHA-256 (.txt)';
+      if (lower.includes('portable') && lower.endsWith('.zip')) return 'Portable ZIP (.zip)';
+      if (lower.includes('portable') && lower.endsWith('.exe')) return 'Portable Windows (.exe)';
+      if (lower.includes('setup') && lower.endsWith('.exe')) return 'Instalador Windows (.exe)';
+      if (lower.endsWith('.exe')) return 'Ejecutable Windows (.exe)';
+      if (lower.endsWith('.zip')) return 'Archivo comprimido (.zip)';
+      return filename;
+    }
+
+    function parseReleaseNotes(body) {
+      if (!body) return ['Actualización publicada en GitHub Releases.'];
+      const lines = body
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(l => /^[-*•]\s+/.test(l))
+        .map(l => l.replace(/^[-*•]\s+/, '').replace(/\*\*/g, '').replace(/`/g, ''))
+        .slice(0, 4);
+      if (lines.length > 0) return lines;
+      const clean = body.replace(/[#*`]/g, '').trim();
+      return [clean.slice(0, 180) + (clean.length > 180 ? '…' : '')];
+    }
+
+    function applyGitHubData(profile, releasesMap) {
+      if (profile) {
+        if (profile.avatar_url && avatarEl.parentNode === avatarWrap) {
+          avatarEl.src = profile.avatar_url;
+        }
+        displayNameEl.textContent = profile.name || profile.login || GITHUB_USER;
+        if (profile.bio) {
+          bioEl.textContent = profile.bio;
+        }
+        if (profile.html_url) {
+          profileLinkEl.href = profile.html_url;
+        }
+      }
+
+      state.apps = APPS_CONFIG.map(base => {
+        const clone = JSON.parse(JSON.stringify(base));
+        const rels = releasesMap && releasesMap[base.repo];
+        if (!Array.isArray(rels) || rels.length === 0) {
+          return clone;
+        }
+
+        const latest = rels[0];
+        if (latest.tag_name) clone.version = latest.tag_name;
+        if (latest.published_at) clone.updated = formatDateEs(latest.published_at);
+
+        if (Array.isArray(latest.assets) && latest.assets.length > 0) {
+          const setupAsset = latest.assets.find(a => /setup.*\.exe$/i.test(a.name))
+            || latest.assets.find(a => /\.exe$/i.test(a.name) && !/portable/i.test(a.name))
+            || latest.assets[0];
+
+          if (setupAsset) {
+            clone.primaryDownloadUrl = setupAsset.browser_download_url;
+            const sizeText = formatBytes(setupAsset.size);
+            clone.sizeLabel = /setup/i.test(setupAsset.name) ? `${sizeText} Setup` : sizeText;
+          }
+
+          clone.downloads = latest.assets.map(a => ({
+            label: classifyAssetLabel(a.name),
+            detail: a.name,
+            size: formatBytes(a.size),
+            url: a.browser_download_url
+          }));
+        }
+
+        clone.changelog = rels.slice(0, 3).map(r => ({
+          ver: r.tag_name || r.name || 'Release',
+          date: formatDateEs(r.published_at),
+          notes: parseReleaseNotes(r.body)
+        }));
+
+        return clone;
+      });
+
+      renderApps();
+      if (state.selectedAppId) {
+        openModal(state.selectedAppId);
+      }
+    }
+
+    async function syncFromGitHub(force = false) {
+      syncDot.classList.add('loading');
+      syncText.textContent = 'Sincronizando GitHub…';
+
+      if (!force) {
+        try {
+          const cachedRaw = localStorage.getItem(CACHE_KEY);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (Date.now() - cached.timestamp < CACHE_TTL_MS) {
+              applyGitHubData(cached.profile, cached.releasesMap);
+              syncDot.classList.remove('loading');
+              syncText.textContent = 'GitHub Releases al día';
+              return;
+            }
+          }
+        } catch (_) {}
+      }
+
+      try {
+        const userPromise = fetch(`https://api.github.com/users/${GITHUB_USER}`).then(r => r.ok ? r.json() : null);
+        const releasePromises = APPS_CONFIG.map(app =>
+          fetch(`https://api.github.com/repos/${GITHUB_USER}/${app.repo}/releases?per_page=3`)
+            .then(r => r.ok ? r.json() : null)
+            .then(data => ({ repo: app.repo, data }))
+            .catch(() => ({ repo: app.repo, data: null }))
+        );
+
+        const [profile, ...relResults] = await Promise.all([userPromise, ...releasePromises]);
+        const releasesMap = {};
+        let liveCount = 0;
+        relResults.forEach(item => {
+          if (Array.isArray(item.data) && item.data.length > 0) {
+            releasesMap[item.repo] = item.data;
+            liveCount++;
+          }
+        });
+
+        if (liveCount > 0 || profile) {
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({
+              timestamp: Date.now(),
+              profile,
+              releasesMap
+            }));
+          } catch (_) {}
+          applyGitHubData(profile, releasesMap);
+          syncDot.classList.remove('loading');
+          syncText.textContent = 'GitHub Releases en vivo';
+          if (force) {
+            showToast('Catálogo actualizado', 'Versiones y descargas sincronizadas desde GitHub.');
+          }
+        } else {
+          syncDot.classList.remove('loading');
+          syncText.textContent = 'Catálogo local (fallback)';
+        }
+      } catch (_) {
+        syncDot.classList.remove('loading');
+        syncText.textContent = 'Catálogo local (offline)';
+      }
+    }
+
+    function getFilteredApps() {
+      const q = state.query.trim().toLowerCase();
+      return state.apps.filter(app => {
+        const matchCategory = state.category === 'Todas' || app.category === state.category;
+        const matchSuite = state.suite === 'Todas' || app.suite === state.suite;
+        const matchQuery = !q ||
+          app.name.toLowerCase().includes(q) ||
+          app.shortDesc.toLowerCase().includes(q) ||
+          app.tagline.toLowerCase().includes(q) ||
+          app.category.toLowerCase().includes(q) ||
+          app.suite.toLowerCase().includes(q) ||
+          app.stack.some(tech => tech.toLowerCase().includes(q));
+        return matchCategory && matchSuite && matchQuery;
+      });
+    }
+
+    function renderCategoryFilters() {
+      categoryFiltersEl.innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat;
+        return `<button type="button" data-category="${cat}" role="tab" aria-selected="${active}" class="cat-btn ${active ? 'active' : ''}">${cat}</button>`;
+      }).join('');
+
+      categoryFiltersEl.querySelectorAll('button[data-category]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.category = btn.getAttribute('data-category');
+          renderCategoryFilters();
+          renderApps();
+        });
+      });
+    }
+
+    function renderApps() {
+      const list = getFilteredApps();
+      countBadge.textContent = `${list.length} ${list.length === 1 ? 'app' : 'apps'}`;
+
+      if (list.length === 0) {
+        appsGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      appsGrid.classList.remove('hidden');
+
+      appsGrid.innerHTML = list.map(app => {
+        const stackBadges = app.stack.map(tech =>
+          `<span class="stack-chip">${tech}</span>`
+        ).join('');
+
+        return `
+          <article data-app-card="${app.id}" class="app-card">
+            <div>
+              <div class="card-top-meta">
+                <span class="suite-tag">${app.suite}</span>
+                <span class="ver-tag">${app.version}</span>
+              </div>
+
+              <div class="app-identity">
+                <div class="app-icon-box" style="background: color-mix(in srgb, var(${app.accentVar}) 14%, transparent); color: var(${app.accentVar});">
+                  ${app.iconSvg}
+                </div>
+                <div style="min-width: 0;">
+                  <h3>${app.name}</h3>
+                  <p class="app-submeta">${app.category} • ${app.sizeLabel}</p>
+                </div>
+              </div>
+
+              <p class="app-desc">${app.shortDesc}</p>
+
+              <div class="stack-row">${stackBadges}</div>
+            </div>
+
+            <div class="card-actions">
+              <button type="button" data-action="detail" data-id="${app.id}" class="btn">
+                Ver detalle
+              </button>
+              <a
+                href="${app.primaryDownloadUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-action="download"
+                data-name="${app.name}"
+                class="btn btn-primary"
+              >
+                ${downloadIconSvg}
+                <span>${app.primaryDownloadLabel}</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      appsGrid.querySelectorAll('article[data-app-card]').forEach(card => {
+        card.addEventListener('click', (e) => {
+          const dlLink = e.target.closest('a[data-action="download"]');
+          if (dlLink) {
+            e.stopPropagation();
+            showToast('Descarga directa', `Abriendo instalador de ${dlLink.getAttribute('data-name')} desde GitHub Releases`);
+            return;
+          }
+          openModal(card.getAttribute('data-app-card'));
+        });
+      });
+    }
+
+    function buildAppPreviewSvg(app) {
+      const accent = `var(${app.accentVar})`;
+      const baseHeader = `
+        <rect x="0" y="0" width="640" height="32" fill="var(--card)" />
+        <line x1="0" y1="32" x2="640" y2="32" stroke="var(--border)" stroke-width="1" />
+        <circle cx="18" cy="16" r="4.5" fill="var(--accent-1)" />
+        <circle cx="33" cy="16" r="4.5" fill="var(--accent-4)" />
+        <circle cx="48" cy="16" r="4.5" fill="var(--accent-3)" />
+        <text x="68" y="20" fill="var(--muted)" font-size="12" font-family="ui-monospace, monospace">${app.name} ${app.version} • ${app.platform}</text>
+      `;
+
+      let body = '';
+      if (app.id === 'tuningpulse') {
+        body = `
+          <rect x="20" y="48" width="196" height="150" rx="10" fill="var(--card)" stroke="var(--border)" />
+          <text x="34" y="72" fill="var(--muted)" font-size="12">Benchmark Engine v3</text>
+          <text x="34" y="106" fill="${accent}" font-size="24" font-weight="700" font-family="ui-monospace, monospace">9,420</text>
+          <text x="34" y="128" fill="var(--text)" font-size="12">HighQoS • P-Core #0</text>
+          <text x="34" y="152" fill="var(--success)" font-size="12">100% Reversible</text>
+          <text x="34" y="176" fill="var(--muted)" font-size="12">Watchdog CPU/NVMe ON</text>
+          <rect x="232" y="48" width="388" height="150" rx="10" fill="var(--card)" stroke="var(--border)" />
+          <text x="248" y="72" fill="var(--text)" font-size="12" font-weight="600">Diagnóstico Hardware &amp; Red (NetPulse integrado)</text>
+          <text x="248" y="98" fill="var(--muted)" font-size="12">GPU DX12 (45%) + CPU (30%) + RAM (15%) + SSD (10%)</text>
+          <rect x="248" y="112" width="352" height="10" rx="5" fill="var(--secondary)" />
+          <rect x="248" y="112" width="286" height="10" rx="5" fill="${accent}" />
+          <text x="248" y="146" fill="var(--text)" font-size="12" font-family="ui-monospace, monospace">Ping 1.1.1.1: 14.2 ms  •  Loss: 0.0%  •  MTU: 1500</text>
+          <text x="248" y="172" fill="var(--muted)" font-size="12">Anuncios y Widgets Win11 24H2: Desactivados</text>
+        `;
+      } else if (app.id === 'mediapulse') {
+        body = `
+          <rect x="20" y="48" width="356" height="150" rx="10" fill="var(--card)" stroke="var(--border)" />
+          <text x="36" y="72" fill="var(--text)" font-size="12" font-weight="600">Cola local-first (FFmpeg + GPU)</text>
+          <rect x="36" y="88" width="324" height="44" rx="8" fill="var(--bg)" stroke="${accent}" />
+          <text x="48" y="108" fill="var(--text)" font-size="12" font-family="ui-monospace, monospace">gameplay_clip.mkv → MP4 (NVENC)</text>
+          <text x="48" y="124" fill="var(--success)" font-size="12">Preset Discord 25 MB • 0% telemetría</text>
+          <rect x="36" y="142" width="324" height="40" rx="8" fill="var(--bg)" stroke="var(--border)" />
+          <text x="48" y="166" fill="var(--muted)" font-size="12">peli_4k.mkv → Smart TV Remux sin recodificar</text>
+          <rect x="392" y="48" width="228" height="150" rx="10" fill="var(--card)" stroke="var(--border)" />
+          <text x="410" y="72" fill="var(--text)" font-size="12" font-weight="600">Aceleración Hardware</text>
+          <text x="410" y="102" fill="${accent}" font-size="12" font-weight="600">• NVIDIA NVENC</text>
+          <text x="410" y="126" fill="var(--muted)" font-size="12">• AMD AMF / Intel QSV</text>
+          <text x="410" y="150" fill="var(--muted)" font-size="12">• Discord 10 MB / 25 MB</text>
+          <text x="410" y="174" fill="var(--muted)" font-size="12">• WhatsApp &amp; Smart TV</text>
+        `;
+      } else if (app.id === 'steamscope') {
+        body = `
+          <rect x="20" y="48" width="192" height="150" rx="10" fill="var(--card)" stroke="var(--border)" />
+          <text x="34" y="72" fill="var(--text)" font-size="12" font-weight="600">Watchlist (ATL)</text>
+          <text x="34" y="100" fill="var(--muted)" font-size="12">Elden Ring (-40%)</text>
+          <text x="34" y="124" fill="${accent}" font-size="12" font-family="ui-monospace, monospace">USD 28.79</text>
+          <text x="34" y="150" fill="var(--muted)" font-size="12">Hades II</text>
+          <text x="34" y="172" fill="var(--text)" font-size="12" font-family="ui-monospace, monospace">USD 14.99</text>
+          <rect x="224" y="48" width="192" height="150" rx="10" fill="var(--card)" stroke="var(--border)" />
+          <text x="238" y="72" fill="var(--text)" font-size="12" font-weight="600">Dólar Unificado</text>
+          <text x="238" y="102" fill="var(--muted)" font-size="12">ARS Tarjeta / Cripto</text>
+          <text x="238" y="130" fill="var(--success)" font-size="12">DolarAPI + CriptoYa</text>
+          <text x="238" y="160" fill="var(--muted)" font-size="12">Changuito: Copiar 1-clic</text>
+          <rect x="428" y="48" width="192" height="150" rx="10" fill="var(--card)" stroke="var(--border)" />
+          <text x="442" y="72" fill="var(--text)" font-size="12" font-weight="600">Bento &amp; Updater</text>
+          <text x="442" y="102" fill="var(--muted)" font-size="12">• Top 5 Más Jugados</text>
+          <text x="442" y="126" fill="var(--muted)" font-size="12">• Comparador 1v1</text>
+          <text x="442" y="150" fill="var(--muted)" font-size="12">• Spotlight Ctrl+K</text>
+          <text x="442" y="174" fill="${accent}" font-size="12">• SHA-256 Verificado</text>
+        `;
+      } else {
+        body = `
+          <rect x="20" y="48" width="330" height="150" rx="10" fill="var(--card)" stroke="var(--border)" />
+          <text x="36" y="72" fill="var(--text)" font-size="12" font-weight="600">Gunsmith Studio &amp; Balística (&lt;1 ms)</text>
+          <line x1="48" y1="118" x2="310" y2="118" stroke="${accent}" stroke-width="4" stroke-linecap="round" />
+          <rect x="120" y="102" width="68" height="26" rx="4" fill="var(--bg)" stroke="${accent}" />
+          <text x="36" y="156" fill="var(--text)" font-size="12" font-family="ui-monospace, monospace">Ergo: 68  |  V-Recoil: 44  |  H-Recoil: 128</text>
+          <text x="36" y="178" fill="var(--muted)" font-size="12">Atajo global Ctrl+Alt+T • Pin en 2º monitor</text>
+          <rect x="366" y="48" width="254" height="150" rx="10" fill="var(--card)" stroke="var(--border)" />
+          <text x="382" y="72" fill="var(--text)" font-size="12" font-weight="600">Bosses LIVE (PvE / PvP)</text>
+          <text x="382" y="100" fill="${accent}" font-size="12">• Reshala (Customs): 35%</text>
+          <text x="382" y="124" fill="var(--text)" font-size="12">• Tagilla (Factory): 30%</text>
+          <text x="382" y="148" fill="var(--muted)" font-size="12">• Checklist Pre-Raid: 6/6</text>
+          <text x="382" y="172" fill="var(--success)" font-size="12">• 6 Skins Edge WebView2</text>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 640 214" style="width:100%;height:auto;display:block;" role="img" aria-label="Vista previa de ${app.name}">
+          <rect x="0" y="0" width="640" height="214" fill="var(--bg)" />
+          ${baseHeader}
+          ${body}
+        </svg>
+      `;
+    }
+
+    function renderModalTabs(app) {
+      const tabs = [
+        { id: 'resumen', label: 'Resumen' },
+        { id: 'descargas', label: `Descargas (${app.downloads.length})` },
+        { id: 'changelog', label: 'Changelog' }
+      ];
+
+      modalTabs.innerHTML = tabs.map(t => {
+        const active = state.modalTab === t.id;
+        return `<button type="button" data-modal-tab="${t.id}" role="tab" aria-selected="${active}" class="tab-btn ${active ? 'active' : ''}">${t.label}</button>`;
+      }).join('');
+
+      modalTabs.querySelectorAll('button[data-modal-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.modalTab = btn.getAttribute('data-modal-tab');
+          renderModalTabs(app);
+          renderModalTabBody(app);
+        });
+      });
+    }
+
+    function renderModalTabBody(app) {
+      if (state.modalTab === 'resumen') {
+        const highlightsHtml = app.highlights.map(item => `
+          <li>
+            <span class="check-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span>${item}</span>
+          </li>
+        `).join('');
+
+        const stackHtml = app.stack.map(tech => `<span class="stack-chip">${tech}</span>`).join('');
+
+        modalTabBody.innerHTML = `
+          <div>
+            <h3 class="section-label">Características principales</h3>
+            <ul class="highlights-list">${highlightsHtml}</ul>
+          </div>
+          <div style="margin-top: 16px;">
+            <h3 class="section-label">Stack y plataforma</h3>
+            <div class="stack-row" style="margin-top: 0;">${stackHtml}</div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.modalTab === 'descargas') {
+        modalTabBody.innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            ${app.downloads.map(dl => `
+              <div class="dl-row">
+                <div style="min-width: 0;">
+                  <div class="dl-title">
+                    <span>${dl.label}</span>
+                    <span class="ver-tag">${dl.size}</span>
+                  </div>
+                  <p class="dl-detail">${dl.detail}</p>
+                </div>
+                <a
+                  href="${dl.url}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-release-dl="${app.name}"
+                  class="btn btn-primary"
+                >
+                  ${downloadIconSvg}
+                  <span>Descargar</span>
+                </a>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        modalTabBody.querySelectorAll('a[data-release-dl]').forEach(link => {
+          link.addEventListener('click', () => {
+            showToast('Descarga directa', `Abriendo asset de ${link.getAttribute('data-release-dl')} en GitHub Releases`);
+          });
+        });
+        return;
+      }
+
+      modalTabBody.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${app.changelog.map(entry => `
+            <div class="changelog-card">
+              <div class="changelog-head">
+                <span class="changelog-ver">${entry.ver}</span>
+                <span class="changelog-date">${entry.date}</span>
+              </div>
+              <ul class="changelog-notes">
+                ${entry.notes.map(n => `<li>${n}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function openModal(appId) {
+      const app = state.apps.find(a => a.id === appId);
+      if (!app) return;
+      state.selectedAppId = appId;
+      state.modalTab = 'resumen';
+
+      modalIcon.innerHTML = app.iconSvg;
+      modalIcon.style.background = `color-mix(in srgb, var(${app.accentVar}) 14%, transparent)`;
+      modalIcon.style.color = `var(${app.accentVar})`;
+
+      modalTitle.textContent = app.name;
+      modalVersion.textContent = app.version;
+      modalSuite.textContent = app.suite;
+      modalTagline.textContent = app.tagline;
+      modalMeta.innerHTML = `
+        <span>${app.category}</span>
+        <span>•</span>
+        <span>${app.platform}</span>
+        <span>•</span>
+        <span>Actualizada: ${app.updated}</span>
+        <span>•</span>
+        <span>${app.license}</span>
+      `;
+
+      modalPreview.innerHTML = buildAppPreviewSvg(app);
+
+      const repoUrl = `https://github.com/${GITHUB_USER}/${app.repo}`;
+      const releasesUrl = `${repoUrl}/releases/latest`;
+      const linkItems = [];
+      if (app.webUrl) {
+        linkItems.push(`<a href="${app.webUrl}" target="_blank" rel="noopener noreferrer" class="btn">${externalIconSvg}<span>Web oficial</span></a>`);
+      }
+      linkItems.push(`<a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="btn">${externalIconSvg}<span>Repo GitHub</span></a>`);
+      linkItems.push(`<a href="${releasesUrl}" target="_blank" rel="noopener noreferrer" class="btn">${externalIconSvg}<span>Releases</span></a>`);
+      modalLinks.innerHTML = linkItems.join('');
+
+      modalPrimaryLink.href = app.primaryDownloadUrl;
+      modalPrimaryLink.innerHTML = `${downloadIconSvg}<span>${app.primaryDownloadLabel} (${app.sizeLabel})</span>`;
+      modalPrimaryLink.onclick = () => showToast('Descarga directa', `Abriendo ${app.name} ${app.version} desde GitHub Releases`);
+
+      renderModalTabs(app);
+      renderModalTabBody(app);
+
+      modalEl.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      state.selectedAppId = null;
+      modalEl.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      state.query = e.target.value;
+      renderApps();
+    });
+
+    suiteSelect.addEventListener('change', (e) => {
+      state.suite = e.target.value;
+      renderApps();
+    });
+
+    clearFiltersBtn.addEventListener('click', () => {
+      state.query = '';
+      state.category = 'Todas';
+      state.suite = 'Todas';
+      searchInput.value = '';
+      suiteSelect.value = 'Todas';
+      renderCategoryFilters();
+      renderApps();
+    });
+
+    refreshBtn.addEventListener('click', () => syncFromGitHub(true));
+    modalClose.addEventListener('click', closeModal);
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    initTheme();
+    renderCategoryFilters();
+    renderApps();
+    syncFromGitHub(false);
+  </script>
+</body>
+</html>
