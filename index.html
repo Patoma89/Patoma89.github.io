@@ -899,7 +899,7 @@
     </main>
 
     <footer class="footer">
-      Patoma89 App Center • Catálogo estático 0% telemetría conectado a GitHub Releases API
+      Patoma89 App Center • Catálogo estático 0% telemetría auto-actualizable desde GitHub API
     </footer>
   </div>
 
@@ -958,9 +958,10 @@
 
   <script>
     const GITHUB_USER = 'Patoma89';
-    const CACHE_KEY = 'patoma89_app_center_cache_v1';
+    const CACHE_KEY = 'patoma89_app_center_cache_v2';
     const CACHE_TTL_MS = 15 * 60 * 1000;
     const THEME_KEY = 'patoma89_app_center_theme';
+    const EXCLUDED_REPOS = new Set(['netpulse', 'patoma89.github.io', 'patoma89']);
 
     // Configuracion base de las 4 apps (NetPulse integrada en TuningPulse)
     const APPS_CONFIG = [
@@ -1212,7 +1213,9 @@
       }
     ];
 
-    const CATEGORIES = ['Todas', 'Sistema & Red', 'Multimedia', 'Gaming'];
+    const CATEGORY_ORDER = ['Sistema & Red', 'Multimedia', 'Gaming', 'Utilidades'];
+    const DEFAULT_APP_ICON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>';
+    const ACCENT_VARS = ['--accent-1', '--accent-2', '--accent-3', '--accent-4'];
 
     const state = {
       apps: JSON.parse(JSON.stringify(APPS_CONFIG)),
@@ -1334,7 +1337,121 @@
       return [clean.slice(0, 180) + (clean.length > 180 ? '…' : '')];
     }
 
-    function applyGitHubData(profile, releasesMap) {
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function inferCategory(repo) {
+      const topics = Array.isArray(repo.topics) ? repo.topics.join(' ') : '';
+      const haystack = `${repo.name || ''} ${repo.description || ''} ${topics}`.toLowerCase();
+      if (/gaming|steam|tarkov|game|fps|raid/.test(haystack)) return 'Gaming';
+      if (/video|audio|ffmpeg|media|image|foto|render/.test(haystack)) return 'Multimedia';
+      if (/windows|network|optimizer|system|benchmark|wifi|red|diagnost/.test(haystack)) return 'Sistema & Red';
+      return 'Utilidades';
+    }
+
+    function inferSuite(repo) {
+      const lower = (repo.name || '').toLowerCase();
+      if (lower.endsWith('pulse')) return 'Suite Pulse';
+      if (lower.endsWith('scope')) return 'Suite Scope';
+      return 'Otras apps';
+    }
+
+    function buildDiscoveredApp(repo, rels, index) {
+      const latest = Array.isArray(rels) && rels.length > 0 ? rels[0] : null;
+      const assets = latest && Array.isArray(latest.assets) ? latest.assets : [];
+      const setupAsset = assets.find(a => /setup.*\.exe$/i.test(a.name))
+        || assets.find(a => /\.exe$/i.test(a.name) && !/portable/i.test(a.name))
+        || assets[0];
+
+      const hasHomepage = Boolean(repo.homepage && repo.homepage.trim());
+      const primaryType = setupAsset ? 'download' : 'external';
+      const primaryDownloadUrl = setupAsset
+        ? setupAsset.browser_download_url
+        : (hasHomepage ? repo.homepage : repo.html_url);
+      const primaryDownloadLabel = setupAsset
+        ? 'Descargar'
+        : (hasHomepage ? 'Abrir Web' : 'Ver en GitHub');
+
+      const sizeLabel = setupAsset
+        ? (/setup/i.test(setupAsset.name) ? `${formatBytes(setupAsset.size)} Setup` : formatBytes(setupAsset.size))
+        : (hasHomepage ? 'Web App' : 'Repositorio');
+
+      const topics = Array.isArray(repo.topics) ? repo.topics.slice(0, 3) : [];
+      const stack = [];
+      if (repo.language) stack.push(repo.language);
+      topics.forEach(t => {
+        if (!stack.some(s => s.toLowerCase() === t.toLowerCase()) && stack.length < 4) {
+          stack.push(t);
+        }
+      });
+      if (stack.length === 0) stack.push('GitHub');
+
+      const desc = repo.description && repo.description.trim()
+        ? repo.description.trim()
+        : `Proyecto público de @${GITHUB_USER} en GitHub.`;
+
+      const downloads = assets.map(a => ({
+        label: classifyAssetLabel(a.name),
+        detail: a.name,
+        size: formatBytes(a.size),
+        url: a.browser_download_url
+      }));
+
+      const changelog = Array.isArray(rels) && rels.length > 0
+        ? rels.slice(0, 3).map(r => ({
+            ver: r.tag_name || r.name || 'Release',
+            date: formatDateEs(r.published_at),
+            notes: parseReleaseNotes(r.body)
+          }))
+        : [{
+            ver: 'Último commit',
+            date: formatDateEs(repo.pushed_at),
+            notes: ['Repositorio descubierto automáticamente desde GitHub (sin releases publicadas aún).']
+          }];
+
+      const spdx = repo.license && repo.license.spdx_id && repo.license.spdx_id !== 'NOASSERTION'
+        ? repo.license.spdx_id
+        : 'Open Source';
+
+      return {
+        id: repo.name.toLowerCase(),
+        repo: repo.name,
+        name: repo.name,
+        suite: inferSuite(repo),
+        category: inferCategory(repo),
+        platform: 'Windows / GitHub',
+        version: latest && latest.tag_name ? latest.tag_name : 'Repo',
+        sizeLabel,
+        updated: formatDateEs((latest && latest.published_at) || repo.pushed_at),
+        license: spdx,
+        accentVar: ACCENT_VARS[index % ACCENT_VARS.length],
+        webUrl: hasHomepage ? repo.homepage : null,
+        primaryType,
+        primaryDownloadUrl,
+        primaryDownloadLabel,
+        shortDesc: desc,
+        tagline: desc,
+        stack,
+        highlights: [
+          desc,
+          `Descubierta automáticamente desde github.com/${GITHUB_USER}/${repo.name}.`,
+          assets.length > 0
+            ? `${assets.length} ${assets.length === 1 ? 'archivo disponible' : 'archivos disponibles'} en la última GitHub Release.`
+            : 'Repositorio activo listo para explorar o clonar desde GitHub.'
+        ],
+        downloads,
+        changelog,
+        iconSvg: DEFAULT_APP_ICON
+      };
+    }
+
+    function applyGitHubData(profile, repos, releasesMap) {
       if (profile) {
         if (profile.avatar_url && avatarEl.parentNode === avatarWrap) {
           avatarEl.src = profile.avatar_url;
@@ -1348,7 +1465,7 @@
         }
       }
 
-      state.apps = APPS_CONFIG.map(base => {
+      const curatedApps = APPS_CONFIG.map(base => {
         const clone = JSON.parse(JSON.stringify(base));
         const rels = releasesMap && releasesMap[base.repo];
         if (!Array.isArray(rels) || rels.length === 0) {
@@ -1387,6 +1504,27 @@
         return clone;
       });
 
+      const curatedRepoSet = new Set(APPS_CONFIG.map(a => a.repo.toLowerCase()));
+      const discoveredApps = [];
+      if (Array.isArray(repos)) {
+        repos.forEach((repo, idx) => {
+          const lower = (repo.name || '').toLowerCase();
+          if (!lower || repo.fork || repo.archived || EXCLUDED_REPOS.has(lower) || curatedRepoSet.has(lower)) {
+            return;
+          }
+          const rels = releasesMap && releasesMap[repo.name];
+          const topics = Array.isArray(repo.topics) ? repo.topics.map(t => t.toLowerCase()) : [];
+          const hasRelease = Array.isArray(rels) && rels.length > 0;
+          const hasTag = topics.includes('app-center') || topics.includes('portfolio');
+          if (hasRelease || hasTag) {
+            discoveredApps.push(buildDiscoveredApp(repo, rels, idx));
+          }
+        });
+      }
+
+      state.apps = [...curatedApps, ...discoveredApps];
+      renderCategoryFilters();
+      renderSuiteOptions();
       renderApps();
       if (state.selectedAppId) {
         openModal(state.selectedAppId);
@@ -1403,7 +1541,7 @@
           if (cachedRaw) {
             const cached = JSON.parse(cachedRaw);
             if (Date.now() - cached.timestamp < CACHE_TTL_MS) {
-              applyGitHubData(cached.profile, cached.releasesMap);
+              applyGitHubData(cached.profile, cached.repos, cached.releasesMap);
               syncDot.classList.remove('loading');
               syncText.textContent = 'GitHub Releases al día';
               return;
@@ -1413,15 +1551,30 @@
       }
 
       try {
-        const userPromise = fetch(`https://api.github.com/users/${GITHUB_USER}`).then(r => r.ok ? r.json() : null);
-        const releasePromises = APPS_CONFIG.map(app =>
-          fetch(`https://api.github.com/repos/${GITHUB_USER}/${app.repo}/releases?per_page=3`)
-            .then(r => r.ok ? r.json() : null)
-            .then(data => ({ repo: app.repo, data }))
-            .catch(() => ({ repo: app.repo, data: null }))
+        const [profile, repos] = await Promise.all([
+          fetch(`https://api.github.com/users/${GITHUB_USER}`).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`).then(r => r.ok ? r.json() : null).catch(() => null)
+        ]);
+
+        const candidateRepos = new Set(APPS_CONFIG.map(a => a.repo));
+        if (Array.isArray(repos)) {
+          repos.forEach(r => {
+            const lower = (r.name || '').toLowerCase();
+            if (lower && !r.fork && !r.archived && !EXCLUDED_REPOS.has(lower)) {
+              candidateRepos.add(r.name);
+            }
+          });
+        }
+
+        const relResults = await Promise.all(
+          Array.from(candidateRepos).map(repoName =>
+            fetch(`https://api.github.com/repos/${GITHUB_USER}/${repoName}/releases?per_page=3`)
+              .then(r => r.ok ? r.json() : null)
+              .then(data => ({ repo: repoName, data }))
+              .catch(() => ({ repo: repoName, data: null }))
+          )
         );
 
-        const [profile, ...relResults] = await Promise.all([userPromise, ...releasePromises]);
         const releasesMap = {};
         let liveCount = 0;
         relResults.forEach(item => {
@@ -1431,19 +1584,20 @@
           }
         });
 
-        if (liveCount > 0 || profile) {
+        if (liveCount > 0 || profile || Array.isArray(repos)) {
           try {
             localStorage.setItem(CACHE_KEY, JSON.stringify({
               timestamp: Date.now(),
               profile,
+              repos,
               releasesMap
             }));
           } catch (_) {}
-          applyGitHubData(profile, releasesMap);
+          applyGitHubData(profile, repos, releasesMap);
           syncDot.classList.remove('loading');
           syncText.textContent = 'GitHub Releases en vivo';
           if (force) {
-            showToast('Catálogo actualizado', 'Versiones y descargas sincronizadas desde GitHub.');
+            showToast('Catálogo actualizado', 'Repositorios, versiones y descargas sincronizados desde GitHub.');
           }
         } else {
           syncDot.classList.remove('loading');
@@ -1472,9 +1626,16 @@
     }
 
     function renderCategoryFilters() {
-      categoryFiltersEl.innerHTML = CATEGORIES.map(cat => {
+      const present = new Set(state.apps.map(a => a.category));
+      const categories = ['Todas', ...CATEGORY_ORDER.filter(c => present.has(c))];
+      state.apps.forEach(a => {
+        if (!categories.includes(a.category)) categories.push(a.category);
+      });
+      if (!categories.includes(state.category)) state.category = 'Todas';
+
+      categoryFiltersEl.innerHTML = categories.map(cat => {
         const active = state.category === cat;
-        return `<button type="button" data-category="${cat}" role="tab" aria-selected="${active}" class="cat-btn ${active ? 'active' : ''}">${cat}</button>`;
+        return `<button type="button" data-category="${escapeHtml(cat)}" role="tab" aria-selected="${active}" class="cat-btn ${active ? 'active' : ''}">${escapeHtml(cat)}</button>`;
       }).join('');
 
       categoryFiltersEl.querySelectorAll('button[data-category]').forEach(btn => {
@@ -1484,6 +1645,19 @@
           renderApps();
         });
       });
+    }
+
+    function renderSuiteOptions() {
+      const suites = ['Todas', 'Suite Pulse', 'Suite Scope'];
+      if (state.apps.some(a => a.suite === 'Otras apps')) {
+        suites.push('Otras apps');
+      }
+      if (!suites.includes(state.suite)) state.suite = 'Todas';
+
+      suiteSelect.innerHTML = suites.map(s => {
+        const label = s === 'Todas' ? 'Todas las suites' : s;
+        return `<option value="${escapeHtml(s)}"${state.suite === s ? ' selected' : ''}>${escapeHtml(label)}</option>`;
+      }).join('');
     }
 
     function renderApps() {
@@ -1501,15 +1675,16 @@
 
       appsGrid.innerHTML = list.map(app => {
         const stackBadges = app.stack.map(tech =>
-          `<span class="stack-chip">${tech}</span>`
+          `<span class="stack-chip">${escapeHtml(tech)}</span>`
         ).join('');
+        const actionIcon = app.primaryType === 'external' ? externalIconSvg : downloadIconSvg;
 
         return `
-          <article data-app-card="${app.id}" class="app-card">
+          <article data-app-card="${escapeHtml(app.id)}" class="app-card">
             <div>
               <div class="card-top-meta">
-                <span class="suite-tag">${app.suite}</span>
-                <span class="ver-tag">${app.version}</span>
+                <span class="suite-tag">${escapeHtml(app.suite)}</span>
+                <span class="ver-tag">${escapeHtml(app.version)}</span>
               </div>
 
               <div class="app-identity">
@@ -1517,30 +1692,31 @@
                   ${app.iconSvg}
                 </div>
                 <div style="min-width: 0;">
-                  <h3>${app.name}</h3>
-                  <p class="app-submeta">${app.category} • ${app.sizeLabel}</p>
+                  <h3>${escapeHtml(app.name)}</h3>
+                  <p class="app-submeta">${escapeHtml(app.category)} • ${escapeHtml(app.sizeLabel)}</p>
                 </div>
               </div>
 
-              <p class="app-desc">${app.shortDesc}</p>
+              <p class="app-desc">${escapeHtml(app.shortDesc)}</p>
 
               <div class="stack-row">${stackBadges}</div>
             </div>
 
             <div class="card-actions">
-              <button type="button" data-action="detail" data-id="${app.id}" class="btn">
+              <button type="button" data-action="detail" data-id="${escapeHtml(app.id)}" class="btn">
                 Ver detalle
               </button>
               <a
-                href="${app.primaryDownloadUrl}"
+                href="${escapeHtml(app.primaryDownloadUrl)}"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-action="download"
-                data-name="${app.name}"
+                data-name="${escapeHtml(app.name)}"
+                data-type="${escapeHtml(app.primaryType || 'download')}"
                 class="btn btn-primary"
               >
-                ${downloadIconSvg}
-                <span>${app.primaryDownloadLabel}</span>
+                ${actionIcon}
+                <span>${escapeHtml(app.primaryDownloadLabel)}</span>
               </a>
             </div>
           </article>
@@ -1552,7 +1728,13 @@
           const dlLink = e.target.closest('a[data-action="download"]');
           if (dlLink) {
             e.stopPropagation();
-            showToast('Descarga directa', `Abriendo instalador de ${dlLink.getAttribute('data-name')} desde GitHub Releases`);
+            const isExt = dlLink.getAttribute('data-type') === 'external';
+            showToast(
+              isExt ? 'Abriendo proyecto' : 'Descarga directa',
+              isExt
+                ? `Abriendo ${dlLink.getAttribute('data-name')} en GitHub`
+                : `Abriendo instalador de ${dlLink.getAttribute('data-name')} desde GitHub Releases`
+            );
             return;
           }
           openModal(card.getAttribute('data-app-card'));
@@ -1624,7 +1806,7 @@
           <text x="442" y="150" fill="var(--muted)" font-size="12">• Spotlight Ctrl+K</text>
           <text x="442" y="174" fill="${accent}" font-size="12">• SHA-256 Verificado</text>
         `;
-      } else {
+      } else if (app.id === 'tarkovscope') {
         body = `
           <rect x="20" y="48" width="330" height="150" rx="10" fill="var(--card)" stroke="var(--border)" />
           <text x="36" y="72" fill="var(--text)" font-size="12" font-weight="600">Gunsmith Studio &amp; Balística (&lt;1 ms)</text>
@@ -1639,10 +1821,21 @@
           <text x="382" y="148" fill="var(--muted)" font-size="12">• Checklist Pre-Raid: 6/6</text>
           <text x="382" y="172" fill="var(--success)" font-size="12">• 6 Skins Edge WebView2</text>
         `;
+      } else {
+        const safeDesc = escapeHtml(app.shortDesc.length > 68 ? app.shortDesc.slice(0, 65) + '…' : app.shortDesc);
+        const safeStack = escapeHtml(app.stack.join(' • '));
+        body = `
+          <rect x="20" y="48" width="600" height="150" rx="10" fill="var(--card)" stroke="var(--border)" />
+          <text x="38" y="78" fill="${accent}" font-size="14" font-weight="700">${escapeHtml(app.name)}</text>
+          <text x="38" y="104" fill="var(--text)" font-size="12">${safeDesc}</text>
+          <rect x="38" y="122" width="564" height="1" fill="var(--border)" />
+          <text x="38" y="148" fill="var(--muted)" font-size="12">Stack: ${safeStack}</text>
+          <text x="38" y="172" fill="var(--success)" font-size="12">Sincronizado desde github.com/${GITHUB_USER}/${escapeHtml(app.repo)} • ${escapeHtml(app.updated)}</text>
+        `;
       }
 
       return `
-        <svg viewBox="0 0 640 214" style="width:100%;height:auto;display:block;" role="img" aria-label="Vista previa de ${app.name}">
+        <svg viewBox="0 0 640 214" style="width:100%;height:auto;display:block;" role="img" aria-label="Vista previa de ${escapeHtml(app.name)}">
           <rect x="0" y="0" width="640" height="214" fill="var(--bg)" />
           ${baseHeader}
           ${body}
@@ -1698,22 +1891,38 @@
       }
 
       if (state.modalTab === 'descargas') {
+        if (!app.downloads || app.downloads.length === 0) {
+          modalTabBody.innerHTML = `
+            <div class="dl-row">
+              <div>
+                <div class="dl-title"><span>Sin binarios publicados todavía</span></div>
+                <p class="dl-detail">Este repositorio todavía no tiene una GitHub Release con instaladores. Podés ver el código o clonar el proyecto desde GitHub.</p>
+              </div>
+              <a href="${escapeHtml(app.primaryDownloadUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                ${externalIconSvg}
+                <span>${escapeHtml(app.primaryDownloadLabel)}</span>
+              </a>
+            </div>
+          `;
+          return;
+        }
+
         modalTabBody.innerHTML = `
           <div style="display:flex;flex-direction:column;gap:10px;">
             ${app.downloads.map(dl => `
               <div class="dl-row">
                 <div style="min-width: 0;">
                   <div class="dl-title">
-                    <span>${dl.label}</span>
-                    <span class="ver-tag">${dl.size}</span>
+                    <span>${escapeHtml(dl.label)}</span>
+                    <span class="ver-tag">${escapeHtml(dl.size)}</span>
                   </div>
-                  <p class="dl-detail">${dl.detail}</p>
+                  <p class="dl-detail">${escapeHtml(dl.detail)}</p>
                 </div>
                 <a
-                  href="${dl.url}"
+                  href="${escapeHtml(dl.url)}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-release-dl="${app.name}"
+                  data-release-dl="${escapeHtml(app.name)}"
                   class="btn btn-primary"
                 >
                   ${downloadIconSvg}
@@ -1785,9 +1994,15 @@
       linkItems.push(`<a href="${releasesUrl}" target="_blank" rel="noopener noreferrer" class="btn">${externalIconSvg}<span>Releases</span></a>`);
       modalLinks.innerHTML = linkItems.join('');
 
+      const modalActionIcon = app.primaryType === 'external' ? externalIconSvg : downloadIconSvg;
       modalPrimaryLink.href = app.primaryDownloadUrl;
-      modalPrimaryLink.innerHTML = `${downloadIconSvg}<span>${app.primaryDownloadLabel} (${app.sizeLabel})</span>`;
-      modalPrimaryLink.onclick = () => showToast('Descarga directa', `Abriendo ${app.name} ${app.version} desde GitHub Releases`);
+      modalPrimaryLink.innerHTML = `${modalActionIcon}<span>${escapeHtml(app.primaryDownloadLabel)} (${escapeHtml(app.sizeLabel)})</span>`;
+      modalPrimaryLink.onclick = () => showToast(
+        app.primaryType === 'external' ? 'Abriendo proyecto' : 'Descarga directa',
+        app.primaryType === 'external'
+          ? `Abriendo ${app.name} en GitHub`
+          : `Abriendo ${app.name} ${app.version} desde GitHub Releases`
+      );
 
       renderModalTabs(app);
       renderModalTabBody(app);
@@ -1819,6 +2034,7 @@
       searchInput.value = '';
       suiteSelect.value = 'Todas';
       renderCategoryFilters();
+      renderSuiteOptions();
       renderApps();
     });
 
@@ -1835,6 +2051,7 @@
 
     initTheme();
     renderCategoryFilters();
+    renderSuiteOptions();
     renderApps();
     syncFromGitHub(false);
   </script>

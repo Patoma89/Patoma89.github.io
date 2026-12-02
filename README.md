@@ -26,6 +26,10 @@ git push -u origin main
 
 3. En **Settings → Pages** del repositorio, verificá que la fuente sea la rama `main` (carpeta `/ (root)`). En unos segundos va a quedar online en `https://patoma89.github.io/`.
 
-## Cómo agregar una app nueva en el futuro
+## Cómo se actualiza cuando creás un repo nuevo
 
-Abrí `index.html` y agregá un objeto nuevo dentro del array `APPS_CONFIG` indicando `repo` (nombre exacto del repositorio en GitHub), `name`, `suite`, `category` y la descripción/changelog base. El sitio va a tomar automáticamente las últimas releases y archivos `.exe`/`.zip` desde GitHub Releases.
+El sitio consulta automáticamente tus repos públicos desde la API de GitHub:
+
+- Cualquier **repo público nuevo** que tenga al menos **1 GitHub Release** o el topic `app-center` (o `portfolio`) aparece **automáticamente** en el App Center sin tocar código.
+- Los repos listados en `EXCLUDED_REPOS` dentro de `index.html` (`netpulse`, `Patoma89.github.io`, `Patoma89`) permanecen ocultos.
+- Si además querés darle un ícono SVG propio, vista previa personalizada o descripción curada a una app nueva, podés agregarla en el array `APPS_CONFIG` de `index.html`.
