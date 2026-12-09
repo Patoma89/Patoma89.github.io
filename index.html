@@ -960,7 +960,7 @@
 
   <script>
     const GITHUB_USER = 'Patoma89';
-    const CACHE_KEY = 'patoma89_app_center_cache_v3';
+    const CACHE_KEY = 'patoma89_app_center_cache_v4';
     const CACHE_TTL_MS = 15 * 60 * 1000;
     const THEME_KEY = 'patoma89_app_center_theme';
     const EXCLUDED_REPOS = new Set(['netpulse', 'patoma89.github.io', 'patoma89']);
@@ -974,13 +974,13 @@
         suite: 'Suite Pulse',
         category: 'Sistema & Red',
         platform: 'Windows x64',
-        version: 'v1.3.5',
-        sizeLabel: '4.1 MB Setup',
-        updated: '02 Dic 2026',
+        version: 'v2.0.2',
+        sizeLabel: '4.3 MB Setup',
+        updated: '04 Dic 2026',
         license: '0% telemetría • Reversible',
         accentVar: '--accent-1',
         webUrl: 'https://patoma89.github.io/tunigpulse/',
-        primaryDownloadUrl: 'https://github.com/Patoma89/tunigpulse/releases/download/v1.3.5/TunigPulse_1.3.5_x64-setup.exe',
+        primaryDownloadUrl: 'https://github.com/Patoma89/tunigpulse/releases/download/v2.0.2/TunigPulse_2.0.2_x64-setup.exe',
         primaryDownloadLabel: 'Descargar Setup',
         shortDesc: 'Optimizador Hardware-Aware, Benchmark v3 y diagnóstico de red integrado (NetPulse) para Windows. Cero humo, 100% reversible.',
         tagline: 'Tauri v2 + Rust + React: tweaking reversible, benchmarking DX12/CPU/NVMe, watchdog térmico y suite de red integrada.',
@@ -994,39 +994,40 @@
         downloads: [
           {
             label: 'Instalador Windows (.exe)',
-            detail: 'TunigPulse_1.3.5_x64-setup.exe',
-            size: '4.1 MB',
-            url: 'https://github.com/Patoma89/tunigpulse/releases/download/v1.3.5/TunigPulse_1.3.5_x64-setup.exe'
+            detail: 'TunigPulse_2.0.2_x64-setup.exe',
+            size: '4.3 MB',
+            url: 'https://github.com/Patoma89/tunigpulse/releases/download/v2.0.2/TunigPulse_2.0.2_x64-setup.exe'
           },
           {
             label: 'Portable Windows (.exe)',
-            detail: 'tunigpulse-portable-v1.3.5.exe',
-            size: '18.1 MB',
-            url: 'https://github.com/Patoma89/tunigpulse/releases/download/v1.3.5/tunigpulse-portable-v1.3.5.exe'
+            detail: 'tunigpulse-portable-v2.0.2.exe',
+            size: '18.8 MB',
+            url: 'https://github.com/Patoma89/tunigpulse/releases/download/v2.0.2/tunigpulse-portable-v2.0.2.exe'
           }
         ],
         changelog: [
           {
-            ver: 'v1.3.5',
-            date: '02 Dic 2026',
+            ver: 'v2.0.2',
+            date: '04 Dic 2026',
             notes: [
-              'Fix en "Desactivar Anuncios del Menú Inicio y Widgets" para Windows 11 23H2/24H2.',
-              'Apagado completo de ContentDeliveryManager y Start_IrisRecommendations con feedback inline.'
+              'Hotfix de deadlock al abrir enlaces externos usando ShellExecuteW nativo de Win32.',
+              'Caché instantánea en Laboratorio Pro & BIOS.'
             ]
           },
           {
-            ver: 'v1.3.4',
-            date: '02 Dic 2026',
+            ver: 'v2.0.1',
+            date: '04 Dic 2026',
             notes: [
-              'Hardening con timeouts seguros en PowerShell (45s / 120s) y CSP estricta en WebView2.',
-              'Watchdog térmico en bandeja ampliado para CPU y unidades NVMe.'
+              'Nueva sub-pestaña Plan 0 a 100 guiado en Laboratorio Pro & BIOS con 10 pasos en vivo.',
+              'Switch Modo MSI PCIe y fix en apertura de ZenTimings.'
             ]
           },
           {
-            ver: 'v1.3.3',
-            date: '01 Dic 2026',
+            ver: 'v2.0.0',
+            date: '04 Dic 2026',
             notes: [
-              'Benchmark Engine v3 congelado (GPU DX12 + CPU + RAM + SSD) con mediana de 3 pasadas y Win32 HighQoS.'
+              'Nueva pestaña Laboratorio Pro & BIOS (Auditoría Forense, GPU & Streaming Lab, ZenTimings & BIOS Lab).',
+              'Bloqueador oficial WPBT OEM reversible sin entrar a BIOS.'
             ]
           }
         ],
@@ -1218,13 +1219,13 @@
         suite: 'Suite Scope',
         category: 'Gaming',
         platform: 'Windows x64',
-        version: 'v2.1.1',
-        sizeLabel: '226.0 MB Setup',
-        updated: '02 Dic 2026',
+        version: 'v3.0.0',
+        sizeLabel: '257.9 MB Setup',
+        updated: '09 Dic 2026',
         license: 'Windows x64 • PvE & PvP',
         accentVar: '--accent-4',
         webUrl: null,
-        primaryDownloadUrl: 'https://github.com/Patoma89/TarkovScope/releases/download/v2.1.1/TTC_Setup_v2.1.1.exe',
+        primaryDownloadUrl: 'https://github.com/Patoma89/TarkovScope/releases/download/v3.0.0/TTC_Setup_v3.0.0.exe',
         primaryDownloadLabel: 'Descargar Setup',
         shortDesc: 'Tactical Tarkov Companion: Spawns LIVE de Bosses, Gunsmith Studio, Mapas 2D y Checklist Pre-Raid.',
         tagline: 'Asistente táctico nativo (<1 ms) para operadores de Escape from Tarkov (PvE y PvP).',
@@ -1238,12 +1239,20 @@
         downloads: [
           {
             label: 'Instalador Windows (.exe)',
-            detail: 'TTC_Setup_v2.1.1.exe',
-            size: '226.0 MB',
-            url: 'https://github.com/Patoma89/TarkovScope/releases/download/v2.1.1/TTC_Setup_v2.1.1.exe'
+            detail: 'TTC_Setup_v3.0.0.exe',
+            size: '257.9 MB',
+            url: 'https://github.com/Patoma89/TarkovScope/releases/download/v3.0.0/TTC_Setup_v3.0.0.exe'
           }
         ],
         changelog: [
+          {
+            ver: 'v3.0.0',
+            date: '09 Dic 2026',
+            notes: [
+              'Icebreaker (Boreas) & Terminal modulares con 4 submenús sticky, checklists pre-raid y Master-Detail Stepper.',
+              'Bosses & Enemies v3.0: tasas comparativas PvP / PvE / Seasonal, filtro Día / Noche y reloj dual con indicador Cultistas ON / OFF.'
+            ]
+          },
           {
             ver: 'v2.1.1',
             date: '02 Dic 2026',
@@ -1258,13 +1267,6 @@
             notes: [
               'Checklist Pre-Raid persistente en Centro de Mando con ítems personalizados.',
               'Atajo global de Windows Ctrl+Alt+T y botón Pin sobre el juego.'
-            ]
-          },
-          {
-            ver: 'v2.0.0',
-            date: '20 Nov 2026',
-            notes: [
-              'Nueva interfaz GPU Edge WebView2 + Glassmorphism a 60 FPS, 6 Skins y pestaña Kord Breach.'
             ]
           }
         ],
@@ -1510,6 +1512,20 @@
       };
     }
 
+    let hasSyncedData = false;
+
+    function getReleasesForRepo(releasesMap, repoName) {
+      if (!releasesMap || !repoName) return [];
+      let raw = releasesMap[repoName];
+      if (!Array.isArray(raw)) {
+        const target = repoName.toLowerCase();
+        const key = Object.keys(releasesMap).find(k => k.toLowerCase() === target);
+        raw = key ? releasesMap[key] : [];
+      }
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(r => r && !r.draft);
+    }
+
     function applyGitHubData(profile, repos, releasesMap) {
       if (profile) {
         if (profile.avatar_url && avatarEl.parentNode === avatarWrap) {
@@ -1526,8 +1542,8 @@
 
       const curatedApps = APPS_CONFIG.map(base => {
         const clone = JSON.parse(JSON.stringify(base));
-        const rels = releasesMap && releasesMap[base.repo];
-        if (!Array.isArray(rels) || rels.length === 0) {
+        const rels = getReleasesForRepo(releasesMap, base.repo);
+        if (rels.length === 0) {
           return clone;
         }
 
@@ -1542,6 +1558,7 @@
 
           if (setupAsset) {
             clone.primaryDownloadUrl = setupAsset.browser_download_url;
+            clone.primaryDownloadLabel = /setup/i.test(setupAsset.name) ? 'Descargar Setup' : 'Descargar';
             const sizeText = formatBytes(setupAsset.size);
             clone.sizeLabel = /setup/i.test(setupAsset.name) ? `${sizeText} Setup` : sizeText;
           }
@@ -1571,9 +1588,9 @@
           if (!lower || repo.fork || repo.archived || EXCLUDED_REPOS.has(lower) || curatedRepoSet.has(lower)) {
             return;
           }
-          const rels = releasesMap && releasesMap[repo.name];
+          const rels = getReleasesForRepo(releasesMap, repo.name);
           const topics = Array.isArray(repo.topics) ? repo.topics.map(t => t.toLowerCase()) : [];
-          const hasRelease = Array.isArray(rels) && rels.length > 0;
+          const hasRelease = rels.length > 0;
           const hasTag = topics.includes('app-center') || topics.includes('portfolio');
           if (hasRelease || hasTag) {
             discoveredApps.push(buildDiscoveredApp(repo, rels, idx));
@@ -1590,81 +1607,197 @@
       }
     }
 
+    function readLocalCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.releasesMap || Object.keys(parsed.releasesMap).length === 0) {
+          return null;
+        }
+        return parsed;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function fetchStaticCatalog() {
+      try {
+        const res = await fetch(`./catalog.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (!data || !data.releasesMap || Object.keys(data.releasesMap).length === 0) {
+          return null;
+        }
+        return data;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function fetchLiveGitHubApi() {
+      let rateLimited = false;
+      const checkResponse = async (res) => {
+        if (res.status === 429 || (res.status === 403 && res.headers.get('X-RateLimit-Remaining') === '0')) {
+          rateLimited = true;
+        }
+        return res.ok ? res.json() : null;
+      };
+
+      const [profile, repos] = await Promise.all([
+        fetch(`https://api.github.com/users/${GITHUB_USER}`).then(checkResponse).catch(() => null),
+        fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`).then(checkResponse).catch(() => null)
+      ]);
+
+      const candidateRepos = new Set(APPS_CONFIG.map(a => a.repo));
+      if (Array.isArray(repos)) {
+        repos.forEach(r => {
+          const lower = (r.name || '').toLowerCase();
+          if (lower && !r.fork && !r.archived && !EXCLUDED_REPOS.has(lower)) {
+            candidateRepos.add(r.name);
+          }
+        });
+      }
+
+      const relResults = await Promise.all(
+        Array.from(candidateRepos).map(repoName =>
+          fetch(`https://api.github.com/repos/${GITHUB_USER}/${repoName}/releases?per_page=3`)
+            .then(checkResponse)
+            .then(data => ({ repo: repoName, data }))
+            .catch(() => ({ repo: repoName, data: null }))
+        )
+      );
+
+      const releasesMap = {};
+      let liveCount = 0;
+      relResults.forEach(item => {
+        if (Array.isArray(item.data)) {
+          const published = item.data.filter(r => r && !r.draft);
+          if (published.length > 0) {
+            releasesMap[item.repo] = published;
+            liveCount++;
+          }
+        }
+      });
+
+      return {
+        ok: liveCount > 0,
+        rateLimited,
+        profile,
+        repos,
+        releasesMap
+      };
+    }
+
     async function syncFromGitHub(force = false) {
       syncDot.classList.add('loading');
       syncText.textContent = 'Sincronizando GitHub…';
 
       if (!force) {
+        const [staticCatalog, cached] = await Promise.all([
+          fetchStaticCatalog(),
+          Promise.resolve(readLocalCache())
+        ]);
+
+        const staticTs = staticCatalog && staticCatalog.generated_at ? (Date.parse(staticCatalog.generated_at) || 0) : 0;
+        const cachedTs = cached && cached.timestamp ? cached.timestamp : 0;
+        const cacheFresh = Boolean(cached && (Date.now() - cachedTs < CACHE_TTL_MS));
+
+        if (cacheFresh && cachedTs > staticTs) {
+          applyGitHubData(cached.profile, cached.repos, cached.releasesMap);
+          hasSyncedData = true;
+          syncDot.classList.remove('loading');
+          syncText.textContent = 'GitHub Releases en vivo';
+          syncText.title = `Sincronizado en vivo: ${formatDateEs(new Date(cachedTs).toISOString())}`;
+          return;
+        }
+
+        if (staticCatalog) {
+          applyGitHubData(staticCatalog.profile, staticCatalog.repos, staticCatalog.releasesMap);
+          hasSyncedData = true;
+          syncDot.classList.remove('loading');
+          syncText.textContent = 'Catálogo sincronizado';
+          if (staticCatalog.generated_at) {
+            syncText.title = `Actualizado: ${formatDateEs(staticCatalog.generated_at)}`;
+          }
+          return;
+        }
+
         try {
-          const cachedRaw = localStorage.getItem(CACHE_KEY);
-          if (cachedRaw) {
-            const cached = JSON.parse(cachedRaw);
-            if (Date.now() - cached.timestamp < CACHE_TTL_MS) {
-              applyGitHubData(cached.profile, cached.repos, cached.releasesMap);
-              syncDot.classList.remove('loading');
-              syncText.textContent = 'GitHub Releases al día';
-              return;
-            }
+          const live = await fetchLiveGitHubApi();
+          if (live.ok) {
+            try {
+              localStorage.setItem(CACHE_KEY, JSON.stringify({
+                timestamp: Date.now(),
+                profile: live.profile,
+                repos: live.repos,
+                releasesMap: live.releasesMap
+              }));
+            } catch (_) {}
+            applyGitHubData(live.profile, live.repos, live.releasesMap);
+            hasSyncedData = true;
+            syncDot.classList.remove('loading');
+            syncText.textContent = 'GitHub Releases en vivo';
+            return;
           }
         } catch (_) {}
+
+        if (cached) {
+          applyGitHubData(cached.profile, cached.repos, cached.releasesMap);
+          hasSyncedData = true;
+          syncDot.classList.remove('loading');
+          syncText.textContent = 'Catálogo en caché';
+          return;
+        }
+
+        syncDot.classList.remove('loading');
+        syncText.textContent = 'Catálogo local (fallback)';
+        return;
       }
 
       try {
-        const [profile, repos] = await Promise.all([
-          fetch(`https://api.github.com/users/${GITHUB_USER}`).then(r => r.ok ? r.json() : null).catch(() => null),
-          fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`).then(r => r.ok ? r.json() : null).catch(() => null)
+        const [staticCatalog, live] = await Promise.all([
+          fetchStaticCatalog(),
+          fetchLiveGitHubApi()
         ]);
 
-        const candidateRepos = new Set(APPS_CONFIG.map(a => a.repo));
-        if (Array.isArray(repos)) {
-          repos.forEach(r => {
-            const lower = (r.name || '').toLowerCase();
-            if (lower && !r.fork && !r.archived && !EXCLUDED_REPOS.has(lower)) {
-              candidateRepos.add(r.name);
-            }
-          });
-        }
-
-        const relResults = await Promise.all(
-          Array.from(candidateRepos).map(repoName =>
-            fetch(`https://api.github.com/repos/${GITHUB_USER}/${repoName}/releases?per_page=3`)
-              .then(r => r.ok ? r.json() : null)
-              .then(data => ({ repo: repoName, data }))
-              .catch(() => ({ repo: repoName, data: null }))
-          )
-        );
-
-        const releasesMap = {};
-        let liveCount = 0;
-        relResults.forEach(item => {
-          if (Array.isArray(item.data) && item.data.length > 0) {
-            releasesMap[item.repo] = item.data;
-            liveCount++;
-          }
-        });
-
-        if (liveCount > 0 || profile || Array.isArray(repos)) {
+        if (live.ok) {
           try {
             localStorage.setItem(CACHE_KEY, JSON.stringify({
               timestamp: Date.now(),
-              profile,
-              repos,
-              releasesMap
+              profile: live.profile,
+              repos: live.repos,
+              releasesMap: live.releasesMap
             }));
           } catch (_) {}
-          applyGitHubData(profile, repos, releasesMap);
+          applyGitHubData(live.profile, live.repos, live.releasesMap);
+          hasSyncedData = true;
           syncDot.classList.remove('loading');
           syncText.textContent = 'GitHub Releases en vivo';
-          if (force) {
-            showToast('Catálogo actualizado', 'Repositorios, versiones y descargas sincronizados desde GitHub.');
+          showToast('Catálogo actualizado', 'Repositorios, versiones y descargas sincronizados en vivo desde GitHub.');
+        } else if (staticCatalog) {
+          applyGitHubData(staticCatalog.profile, staticCatalog.repos, staticCatalog.releasesMap);
+          hasSyncedData = true;
+          syncDot.classList.remove('loading');
+          syncText.textContent = 'Catálogo sincronizado';
+          if (staticCatalog.generated_at) {
+            syncText.title = `Actualizado: ${formatDateEs(staticCatalog.generated_at)}`;
           }
+          showToast(
+            'Catálogo sincronizado',
+            live.rateLimited
+              ? 'Tu IP alcanzó el límite de la API de GitHub; mostrando el catálogo pre-sincronizado.'
+              : 'Versiones cargadas desde el catálogo sincronizado.'
+          );
         } else {
           syncDot.classList.remove('loading');
-          syncText.textContent = 'Catálogo local (fallback)';
+          syncText.textContent = hasSyncedData ? 'Catálogo sincronizado' : 'Catálogo local (offline)';
+          showToast('Sin respuesta de GitHub', 'No se pudo actualizar en este momento.');
         }
       } catch (_) {
         syncDot.classList.remove('loading');
-        syncText.textContent = 'Catálogo local (offline)';
+        syncText.textContent = hasSyncedData ? 'Catálogo sincronizado' : 'Catálogo local (offline)';
+        showToast('Sin respuesta de GitHub', 'No se pudo actualizar en este momento.');
       }
     }
 

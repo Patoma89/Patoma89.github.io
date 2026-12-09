@@ -2,13 +2,14 @@
 
 Centro de aplicaciones web para el portafolio de **[@Patoma89](https://github.com/Patoma89)** (`Suite Pulse` & `Suite Scope` para Windows x64).
 
-- **100% estático y 0% telemetría:** un único `index.html` sin dependencias externas ni trackers.
-- **Sincronización automática con GitHub:** consulta la API pública de GitHub (`users/Patoma89` y `/releases` de cada repo) con caché local de 15 minutos y respaldo offline integrado.
-- **Apps incluidas:**
-  - **TuningPulse** (`Patoma89/tunigpulse`) — Optimizador Hardware-Aware, Benchmark v3 y diagnóstico de red integrado (NetPulse).
+- **100% estático y 0% telemetría:** sin dependencias externas ni trackers.
+- **Sincronización automática sin límites de API:** el workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) ejecuta [`scripts/generate-catalog.mjs`](scripts/generate-catalog.mjs) cada 30 minutos (con `GITHUB_TOKEN`) para generar `catalog.json` con todas las releases y metadatos actualizados y desplegarlo en GitHub Pages cuando hay cambios. El botón **Refrescar** en la interfaz además permite consultar la API en vivo de forma manual.
+- **Apps curadas incluidas (5):**
+  - **TuningPulse** (`Patoma89/tunigpulse`) — Optimizador Hardware-Aware, Laboratorio Pro & BIOS, Benchmark v3 y diagnóstico de red integrado (NetPulse).
   - **MediaPulse** (`Patoma89/mediapulse`) — Conversor de video y audio local-first con FFmpeg y aceleración GPU.
+  - **ErasePulse** (`Patoma89/erasepulse`) — Desinstalador limpio, forense y 100% reversible para Windows con Sibling Publisher Guard y Cazador de Sobras.
   - **SteamScope** (`Patoma89/SteamScope`) — Monitor de precios Steam en USD/ARS con Watchlist y Changuito.
-  - **TarkovScope (TTC)** (`Patoma89/TarkovScope`) — Tactical Tarkov Companion con Spawns LIVE y Gunsmith Studio.
+  - **TarkovScope (TTC)** (`Patoma89/TarkovScope`) — Tactical Tarkov Companion con Spawns LIVE, Bosses & Enemies v3.0, Icebreaker/Terminal y Gunsmith Studio.
 
 ## Cómo publicarlo en `https://patoma89.github.io/`
 
@@ -24,12 +25,13 @@ git remote add origin https://github.com/Patoma89/Patoma89.github.io.git
 git push -u origin main
 ```
 
-3. En **Settings → Pages** del repositorio, verificá que la fuente sea la rama `main` (carpeta `/ (root)`). En unos segundos va a quedar online en `https://patoma89.github.io/`.
+3. En **Settings → Pages** del repositorio, seleccioná **GitHub Actions** como fuente (`build_type: workflow`). En unos segundos va a quedar online en `https://patoma89.github.io/`.
 
-## Cómo se actualiza cuando creás un repo nuevo
+## Cómo se actualiza cuando creás un repo o release nueva
 
-El sitio consulta automáticamente tus repos públicos desde la API de GitHub:
+El workflow de GitHub Actions sincroniza automáticamente tus repos públicos y sus últimas releases cada 30 minutos (también podés dispararlo manualmente desde la pestaña **Actions**):
 
+- Cualquier **release nueva** en tus repos existentes actualiza versión, fecha, changelog y botones de descarga automáticamente en `catalog.json` sin que las visitas sufran límites de la API pública de GitHub (`60 req/hora` por IP).
 - Cualquier **repo público nuevo** que tenga al menos **1 GitHub Release** o el topic `app-center` (o `portfolio`) aparece **automáticamente** en el App Center sin tocar código.
-- Los repos listados en `EXCLUDED_REPOS` dentro de `index.html` (`netpulse`, `Patoma89.github.io`, `Patoma89`) permanecen ocultos.
+- Los repos listados en `EXCLUDED_REPOS` (`netpulse`, `Patoma89.github.io`, `Patoma89`) en `index.html` y `scripts/generate-catalog.mjs` permanecen ocultos.
 - Si además querés darle un ícono SVG propio, vista previa personalizada o descripción curada a una app nueva, podés agregarla en el array `APPS_CONFIG` de `index.html`.

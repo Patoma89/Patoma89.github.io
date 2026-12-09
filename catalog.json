@@ -1,0 +1,351 @@
+{
+  "generated_at": "2026-12-09T15:20:03.213Z",
+  "user": "Patoma89",
+  "profile": {
+    "login": "Patoma89",
+    "name": null,
+    "bio": null,
+    "avatar_url": "https://avatars.githubusercontent.com/u/66168934?v=4",
+    "html_url": "https://github.com/Patoma89"
+  },
+  "repos": [
+    {
+      "name": "erasepulse",
+      "description": "Desinstalador limpio, forense y seguro para Windows 10/11 x64 (Tauri v2 + Rust + React) - Semaforo de sobras, Sibling Guard, 100% reversible y 0% telemetria.",
+      "language": "Rust",
+      "topics": [
+        "app-center",
+        "local-first",
+        "rust",
+        "tauri",
+        "uninstaller",
+        "windows"
+      ],
+      "homepage": "https://patoma89.github.io/erasepulse/",
+      "html_url": "https://github.com/Patoma89/erasepulse",
+      "pushed_at": "2026-12-07T01:03:05Z",
+      "fork": false,
+      "archived": false,
+      "license": {
+        "spdx_id": "MIT"
+      }
+    },
+    {
+      "name": "tunigpulse",
+      "description": "Optimizador y centro de diagnostico Hardware-Aware para Windows (Tauri v2 + Rust + React) - Cero humo, 100% reversible.",
+      "language": "Rust",
+      "topics": [
+        "gaming",
+        "pc-optimizer",
+        "react",
+        "rust",
+        "tauri",
+        "windows"
+      ],
+      "homepage": "https://patoma89.github.io/tunigpulse/",
+      "html_url": "https://github.com/Patoma89/tunigpulse",
+      "pushed_at": "2026-12-04T16:11:14Z",
+      "fork": false,
+      "archived": false,
+      "license": {
+        "spdx_id": "MIT"
+      }
+    },
+    {
+      "name": "mediapulse",
+      "description": "Conversor de video y audio 100% local-first para Windows x64 (FFmpeg incluido, GPU NVENC/AMF/QSV, Discord 10/25MB, WhatsApp, Smart TV remux MKV->MP4, 0% telemetria).",
+      "language": "Go",
+      "topics": [
+        "discord",
+        "ffmpeg",
+        "golang",
+        "local-first",
+        "nvenc",
+        "video-converter",
+        "wails",
+        "windows"
+      ],
+      "homepage": "https://patoma89.github.io/mediapulse/",
+      "html_url": "https://github.com/Patoma89/mediapulse",
+      "pushed_at": "2026-12-01T01:09:19Z",
+      "fork": false,
+      "archived": false,
+      "license": {
+        "spdx_id": "MIT"
+      }
+    },
+    {
+      "name": "SteamScope",
+      "description": null,
+      "language": "Python",
+      "topics": [],
+      "homepage": null,
+      "html_url": "https://github.com/Patoma89/SteamScope",
+      "pushed_at": "2026-12-02T14:15:05Z",
+      "fork": false,
+      "archived": false,
+      "license": null
+    },
+    {
+      "name": "TarkovScope",
+      "description": null,
+      "language": "Python",
+      "topics": [],
+      "homepage": null,
+      "html_url": "https://github.com/Patoma89/TarkovScope",
+      "pushed_at": "2026-12-09T02:43:01Z",
+      "fork": false,
+      "archived": false,
+      "license": null
+    }
+  ],
+  "releasesMap": {
+    "erasepulse": [
+      {
+        "tag_name": "v1.0.0",
+        "name": "ErasePulse v1.0.0 — Lanzamiento Inicial",
+        "published_at": "2026-12-07T01:03:05Z",
+        "html_url": "https://github.com/Patoma89/erasepulse/releases/tag/v1.0.0",
+        "body": "Lanzamiento inicial de **ErasePulse v1.0.0** (Suite Pulse — 100% local-first, 0% telemetría).\n\n- Inventario unificado en paralelo: Win32, MSI, Microsoft Store (AppX) y juegos con íconos nativos y tamaño real en disco.\n- Pre-flight de procesos activos y ejecución de desinstalador oficial (con soporte silencioso automático cuando aplica).\n- Semáforo de sobras (Seguro / Revisar / Protegido) con Sibling Publisher Guard y Hardcoded Safety Vault.\n- 100% reversible: archivos a la Papelera por defecto, respaldo automático .reg restaurable en 1 clic, detección de bloqueos Restart Manager y borrado al reiniciar.\n- Cazador de Sobras Huérfanas, Modo Lote, Drag & Drop (.exe/.lnk) y menú contextual opt-in.\n- 5 Skins Suite Pulse (Pulse Ember, Pulse Cyan, Neon Matrix, Discord Blurple, Stealth OLED).",
+        "assets": [
+          {
+            "name": "ErasePulse-v1.0.0-win64-portable.zip",
+            "size": 3804272,
+            "browser_download_url": "https://github.com/Patoma89/erasepulse/releases/download/v1.0.0/ErasePulse-v1.0.0-win64-portable.zip"
+          },
+          {
+            "name": "ErasePulse-v1.0.0-x64-setup.exe",
+            "size": 2789582,
+            "browser_download_url": "https://github.com/Patoma89/erasepulse/releases/download/v1.0.0/ErasePulse-v1.0.0-x64-setup.exe"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "size": 206,
+            "browser_download_url": "https://github.com/Patoma89/erasepulse/releases/download/v1.0.0/SHA256SUMS.txt"
+          }
+        ]
+      }
+    ],
+    "tunigpulse": [
+      {
+        "tag_name": "v2.0.2",
+        "name": "TunigPulse v2.0.2 - Hotfix Deadlock & Caché Laboratorio Pro",
+        "published_at": "2026-12-04T16:11:21Z",
+        "html_url": "https://github.com/Patoma89/tunigpulse/releases/tag/v2.0.2",
+        "body": "## TunigPulse v2.0.2 — Hotfix Deadlock al Abrir Enlaces & Caché Instantánea en Laboratorio Pro\n\n### Novedades principales\n- **Fix crítico de bloqueo infinito en pestañas (`Cargando...`):**\n  - Al abrir enlaces externos (como **Descargar ZenTimings**), `PowerShell Start-Process` heredaba los handles de escritura de pipes `stdout`/`stderr` al navegador y bloqueaba el hilo principal de IPC de Tauri. Se reemplazó `open_external_url` por **`ShellExecuteW` nativo de Win32** ejecutado de forma asíncrona (`spawn_blocking`).\n  - Se corrigió `run_powershell_with_timeout` para retornar inmediatamente al vencer el timeout antes de hacer `join()` sobre los pipes, evitando cuelgues por procesos hijos heredados.\n- **Caché instantánea y fluidez en `Laboratorio Pro & BIOS`:**\n  - `scan_pro_lab` ahora cachea en `AppState.cached_prolab` (con invalidación automática al aplicar tweaks o pulsar **\"Re-escanear Lab\"**), evitando re-escaneos innecesarios al cambiar entre pestañas o al abrir ZenTimings.\n  - Lectura más rápida de puntos de restauración vía `Get-CimInstance -Namespace root\\default -ClassName SystemRestore`.\n\n### Verificación SHA-256\n- `TunigPulse_2.0.2_x64-setup.exe`: `f374d04632a70c5b2ff7441fcc6a2516b204527d934e1c5fdf0dbe5ca5e1de59`\n- `tunigpulse-portable-v2.0.2.exe`: `4aaa048bcf6062f047795c82f0f9d48923298207e17e95c88ade7427c517116b`\n",
+        "assets": [
+          {
+            "name": "tunigpulse-portable-v2.0.2.exe",
+            "size": 19662848,
+            "browser_download_url": "https://github.com/Patoma89/tunigpulse/releases/download/v2.0.2/tunigpulse-portable-v2.0.2.exe"
+          },
+          {
+            "name": "TunigPulse_2.0.2_x64-setup.exe",
+            "size": 4463582,
+            "browser_download_url": "https://github.com/Patoma89/tunigpulse/releases/download/v2.0.2/TunigPulse_2.0.2_x64-setup.exe"
+          }
+        ]
+      },
+      {
+        "tag_name": "v2.0.1",
+        "name": "TunigPulse v2.0.1 - Plan 0 a 100 Guiado & Modo MSI PCIe",
+        "published_at": "2026-12-04T15:59:40Z",
+        "html_url": "https://github.com/Patoma89/tunigpulse/releases/tag/v2.0.1",
+        "body": "## TunigPulse v2.0.1 — Plan 0 a 100 Guiado, Switch Modo MSI PCIe & Fix ZenTimings\n\n### Novedades principales\n- **Nueva sub-pestaña `Plan 0 a 100` en Laboratorio Pro & BIOS:**\n  - Barra de progreso y **10 pasos en vivo** que auditan las **Fases 0 a 5** de punta a punta: Punto de Restauración, Radar WHEA/nvlddmkm 7 días, Plataforma/BIOS/ReBAR/WPBT OEM, Energía Hardware-Aware (`Equilibrado` CPPC2 + USB Suspend + PCIe ASPM), Gaming Flags + `cbdhsvc` (Recortes) + Game Pass, Debloater Quirúrgico, Modo MSI PCIe, GPU/Streaming Lab, Almacenamiento Mixto (NVMe/SSD/HDD) y Red/ZenTimings/Benchmark, con botón directo hacia cada ajuste.\n- **Switch 1-clic reversible de Modo MSI PCIe (`toggle_prolab_pci_msi`):**\n  - Activá o revertí `MSISupported` directamente desde **Auditoría Forense → Modo MSI** por dispositivo PCIe (GPU, NVMe, placa de red), con validación estricta de instancia `PCI\\...` y respaldo en `journal.json`.\n- **Fix enlace oficial de ZenTimings:**\n  - Se añadieron `https://zentimings.com/` y `https://github.com/irusanov/ZenTimings` a la lista blanca de enlaces externos para que el botón **Descargar ZenTimings** funcione directamente cuando no está instalado localmente.\n\n### Verificación SHA-256\n- `TunigPulse_2.0.1_x64-setup.exe`: `d62f8b4ab72e48ef5970b91d1127d9c1aed3e9f2eaff483f0bdb44d0d774ff37`\n- `tunigpulse-portable-v2.0.1.exe`: `25e5419d14279d3d16688179c2090e5c061751d4a65924ac11b72c7246825982`\n",
+        "assets": [
+          {
+            "name": "tunigpulse-portable-v2.0.1.exe",
+            "size": 19523584,
+            "browser_download_url": "https://github.com/Patoma89/tunigpulse/releases/download/v2.0.1/tunigpulse-portable-v2.0.1.exe"
+          },
+          {
+            "name": "TunigPulse_2.0.1_x64-setup.exe",
+            "size": 4435926,
+            "browser_download_url": "https://github.com/Patoma89/tunigpulse/releases/download/v2.0.1/TunigPulse_2.0.1_x64-setup.exe"
+          }
+        ]
+      },
+      {
+        "tag_name": "v2.0.0",
+        "name": "TunigPulse v2.0.0 - Laboratorio Pro, Auditoría Forense & BIOS",
+        "published_at": "2026-12-04T15:12:24Z",
+        "html_url": "https://github.com/Patoma89/tunigpulse/releases/tag/v2.0.0",
+        "body": "## TunigPulse v2.0.0 — Laboratorio Pro, Auditoría Forense & BIOS / ZenTimings\n\n### Novedades principales\n- **Nueva pestaña Laboratorio Pro & BIOS (`Auditoría Forense`, `GPU & Streaming Lab`, `ZenTimings & BIOS Lab`):**\n  - **Bloqueador oficial WPBT OEM sin entrar a BIOS:** Detecta servicios/binarios residentes (`AsusUpdateCheck`, `ArmouryCrateService`, `GCCService`, `MSI_Center_Service`) y permite activar `DisableWpbtExecution = 1` con rollback reversible en `journal.json`.\n  - **Radar de Estabilidad 7 días + Modo MSI PCIe + Topología USB:** Escanea `Microsoft-Windows-WHEA-Logger`, `nvlddmkm` / `Display` y `GamingServices` / `Xbox`, audita `MSISupported` en GPU/NVMe/NIC PCIe y enumera controladoras USB xHCI.\n  - **Almacenamiento Mixto (NVMe + SSD + HDD):** Control reversible de *spin-down* en discos mecánicos (`DISKIDLE = 0` en corriente AC), validación de `TRIM NTFS` y verificación de ubicación de `pagefile`.\n  - **GPU & Streaming Single-PC Lab:** Detección y protección de **Meld Studio**, **OBS Studio** y software de display en coolers (**Thermalright TRCC**), telemetría `nvidia-smi` con alerta de consumo en reposo multimonitor, control reversible de **HAGS** con recomendación *hardware-aware*, chequeo de sondeo `GPU Power` en MSI Afterburner y guías de undervolt/sincronización para monitores sin VRR.\n  - **Evaluador ZenTimings & BIOS Lab (cero drivers Ring0/WinRing0):** Analiza y guarda perfiles (`MCLK/UCLK/FCLK`, ratio `1:1` vs `1:2`, alerta `VSOC > 1.30V` en AM5, estabilidad térmica de `tREFI`, combinación `MCR + PowerDown`) junto con checklist BIOS personalizado según motherboard/CPU/GPU/RAM.\n- **Blindaje ampliado de utilidades y Game Pass:** Protege **Xbox / Game Pass**, **Calculadora**, **Bloc de notas** (incluyendo switch **Modo Edición `.ini`** para extensiones visibles y carpetas ocultas) y **Herramienta de Recortes** (`cbdhsvc`).\n\n### Verificación SHA-256\n- `TunigPulse_2.0.0_x64-setup.exe`: `a40bc1c1147a900afef089e66b99208ee71af695d5b56aad7b7d7ba45b152f91`\n- `tunigpulse-portable-v2.0.0.exe`: `5524f5b8e6835e2ceeadf2930b2c5c9cd1f39b64e5b999531c15eae2ef39f209`\n",
+        "assets": [
+          {
+            "name": "tunigpulse-portable-v2.0.0.exe",
+            "size": 19286016,
+            "browser_download_url": "https://github.com/Patoma89/tunigpulse/releases/download/v2.0.0/tunigpulse-portable-v2.0.0.exe"
+          },
+          {
+            "name": "TunigPulse_2.0.0_x64-setup.exe",
+            "size": 4387799,
+            "browser_download_url": "https://github.com/Patoma89/tunigpulse/releases/download/v2.0.0/TunigPulse_2.0.0_x64-setup.exe"
+          }
+        ]
+      }
+    ],
+    "mediapulse": [
+      {
+        "tag_name": "v1.1.3",
+        "name": "v1.1.3",
+        "published_at": "2026-12-01T01:08:20Z",
+        "html_url": "https://github.com/Patoma89/mediapulse/releases/tag/v1.1.3",
+        "body": "**Full Changelog**: https://github.com/Patoma89/mediapulse/compare/v1.1.2...v1.1.3",
+        "assets": [
+          {
+            "name": "MediaPulse-v1.1.3-Setup.exe",
+            "size": 63072480,
+            "browser_download_url": "https://github.com/Patoma89/mediapulse/releases/download/v1.1.3/MediaPulse-v1.1.3-Setup.exe"
+          },
+          {
+            "name": "MediaPulse-v1.1.3-win64-portable.zip",
+            "size": 87995352,
+            "browser_download_url": "https://github.com/Patoma89/mediapulse/releases/download/v1.1.3/MediaPulse-v1.1.3-win64-portable.zip"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "size": 281,
+            "browser_download_url": "https://github.com/Patoma89/mediapulse/releases/download/v1.1.3/SHA256SUMS.txt"
+          }
+        ]
+      },
+      {
+        "tag_name": "v1.1.2",
+        "name": "v1.1.2",
+        "published_at": "2026-12-01T00:55:42Z",
+        "html_url": "https://github.com/Patoma89/mediapulse/releases/tag/v1.1.2",
+        "body": "**Full Changelog**: https://github.com/Patoma89/mediapulse/compare/v1.1.1...v1.1.2",
+        "assets": [
+          {
+            "name": "MediaPulse-v1.1.2-Setup.exe",
+            "size": 63064923,
+            "browser_download_url": "https://github.com/Patoma89/mediapulse/releases/download/v1.1.2/MediaPulse-v1.1.2-Setup.exe"
+          },
+          {
+            "name": "MediaPulse-v1.1.2-win64-portable.zip",
+            "size": 87995195,
+            "browser_download_url": "https://github.com/Patoma89/mediapulse/releases/download/v1.1.2/MediaPulse-v1.1.2-win64-portable.zip"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "size": 281,
+            "browser_download_url": "https://github.com/Patoma89/mediapulse/releases/download/v1.1.2/SHA256SUMS.txt"
+          }
+        ]
+      },
+      {
+        "tag_name": "v1.1.1",
+        "name": "v1.1.1",
+        "published_at": "2026-12-01T00:25:44Z",
+        "html_url": "https://github.com/Patoma89/mediapulse/releases/tag/v1.1.1",
+        "body": "**Full Changelog**: https://github.com/Patoma89/mediapulse/compare/v1.1.0...v1.1.1",
+        "assets": [
+          {
+            "name": "MediaPulse-v1.1.1-Setup.exe",
+            "size": 63064225,
+            "browser_download_url": "https://github.com/Patoma89/mediapulse/releases/download/v1.1.1/MediaPulse-v1.1.1-Setup.exe"
+          },
+          {
+            "name": "MediaPulse-v1.1.1-win64-portable.zip",
+            "size": 87993469,
+            "browser_download_url": "https://github.com/Patoma89/mediapulse/releases/download/v1.1.1/MediaPulse-v1.1.1-win64-portable.zip"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "size": 281,
+            "browser_download_url": "https://github.com/Patoma89/mediapulse/releases/download/v1.1.1/SHA256SUMS.txt"
+          }
+        ]
+      }
+    ],
+    "SteamScope": [
+      {
+        "tag_name": "v3.0.2",
+        "name": "SteamScope v3.0.2 NEXT",
+        "published_at": "2026-12-02T14:15:06Z",
+        "html_url": "https://github.com/Patoma89/SteamScope/releases/tag/v3.0.2",
+        "body": "### Novedades de SteamScope v3.0.2 NEXT\n- 🔐 Auto-actualizador blindado con verificación criptográfica **SHA-256** y elevación automática UAC ante \\WinError 740\\.\n- 🧹 Poda automática de caché de portadas al iniciar (tope de **120 MB / 45 días**).\n- 🛒 Nuevo botón **Copiar Resumen** en 1 clic dentro del Changuito (totales USD, ARS Tarjeta, ARS Cripto, ahorro y presupuesto).\n- ✨ Barra superior limpia (**SteamScope 3**), instalador en \\Program Files\\ con limpieza de copias previas en AppData y CI automático en GitHub Actions.",
+        "assets": [
+          {
+            "name": "SteamScope_v3.0.2_Setup.exe",
+            "size": 37643530,
+            "browser_download_url": "https://github.com/Patoma89/SteamScope/releases/download/v3.0.2/SteamScope_v3.0.2_Setup.exe"
+          }
+        ]
+      },
+      {
+        "tag_name": "v3.0.1",
+        "name": "SteamScope v3.0.1 NEXT",
+        "published_at": "2026-11-25T14:18:57Z",
+        "html_url": "https://github.com/Patoma89/SteamScope/releases/tag/v3.0.1",
+        "body": "## 🚀 SteamScope v3.0.1 NEXT\n\n### Novedades principales\n- 🎛️ **Centro de Mando Bento en 3 columnas simétricas** sin espacios vacíos: Watchlist dinámica con miniaturas (hasta 20 juegos), **Top 5 Más Jugados**, **Próximo Evento Steam** y botón rápido para comprobar rebajas ATL.\n- 💵 **Dólar unificado en 1 sola petición** (`DolarAPI` + respaldos `CriptoYa` y `Bluelytics`), caché TTL de 30 min, chip clickeable en el HUD, **Dólar MEP** y presets rápidos de impuestos AR (`51%` por defecto).\n- 🖼️ **Resolución automática de portadas SHA-1** con caché SQLite (`app_covers`) para juegos recientes de Steam (como *Escape from Tarkov* y *Resident Evil Requiem*) en Biblioteca, Watchlist, Ofertas, Ficha, Versus y Ruleta.\n- 🎁 **Radar Multi-Tienda en vivo con GOG** (juegos 100% gratis y top ofertas DRM-Free) y actualización de moneda en tiempo real en todas las pestañas.\n- 🎰 **Ruleta 1 / 3 / 5 juegos + Backlog en vivo**, **Dashboard GPU con 4 KPIs financieros** y escaneo en 1 clic, e instalador blindado contra herencia de variables `_PYI_*`.\n\n### Instalación / Actualización\nDescargá **`SteamScope_v3.0.1_Setup.exe`** y ejecutalo directamente sobre tu instalación actual.",
+        "assets": [
+          {
+            "name": "SteamScope_v3.0.1_Setup.exe",
+            "size": 37644765,
+            "browser_download_url": "https://github.com/Patoma89/SteamScope/releases/download/v3.0.1/SteamScope_v3.0.1_Setup.exe"
+          }
+        ]
+      },
+      {
+        "tag_name": "v3.0.0",
+        "name": "SteamScope v3.0.0",
+        "published_at": "2026-11-24T06:21:47Z",
+        "html_url": "https://github.com/Patoma89/SteamScope/releases/tag/v3.0.0",
+        "body": "  \"version\": \"v3.0.0\",\r\n  \"url\": \"https://github.com/Patoma89/SteamScope/releases/download/v3.0.0/SteamScope_v3.0.0_Setup.exe\",\r\n  \"notas\": [\r\n    \"🚀 Nueva interfaz GPU-Acelerada Edge WebView2 (Obsidian Glassmorphism) a 60 FPS.\",\r\n    \"🎛️ Centro de Mando con anillos SVG, Spotlight Ctrl+K y 8+ Skins dinámicas.\",\r\n    \"🖼️ Ficha Técnica Pro con Lightbox HD (zoom/pan/F11) y Comparador Versus 1v1.\",\r\n    \"🎮 Soporte completo para Radar Epic & GOG, Watchlist, Biblioteca Co-op, Cromos, Ruleta y XInput.\"\r\n ",
+        "assets": [
+          {
+            "name": "SteamScope_v3.0.0_Setup.exe",
+            "size": 37566672,
+            "browser_download_url": "https://github.com/Patoma89/SteamScope/releases/download/v3.0.0/SteamScope_v3.0.0_Setup.exe"
+          }
+        ]
+      }
+    ],
+    "TarkovScope": [
+      {
+        "tag_name": "v3.0.0",
+        "name": "TTC v3.0.0 — Icebreaker & Terminal Modulares, Bosses Día/Noche & Reloj Cultistas",
+        "published_at": "2026-12-09T03:07:08Z",
+        "html_url": "https://github.com/Patoma89/TarkovScope/releases/tag/v3.0.0",
+        "body": "## Novedades en TTC v3.0.0\n\n- **Icebreaker (Boreas) & Terminal Modulares:** 4 submenús *sticky*, checklists interactivas pre-raid, submenú dedicado de los 4 finales con objetivo activo y Master-Detail Stepper (6 fases Boreas / Etapas 01–12 Terminal).\n- **Bosses & Enemies v3.0:** tasas comparativas **PvP / PvE / Seasonal**, variaciones y filtro **Día / Noche**, reloj dual en vivo de Tarkov en la barra superior y en Bosses con indicador **Cultistas ON / OFF** y cuenta regresiva, tarjetas alineadas y corrección del spawn único de **The Wedge** en Deck 3 de Icebreaker.\n- **Progresión y Contenido:** perfiles independientes por modo (`PvP / PvE / Seasonal`), guía completa de **Lightkeeper** (*To the Light 01–09*), **Quest Planner**, 8 skins oficiales y enlace oficial de Discord (`https://discord.gg/Zbc7n7PgKb`).\n",
+        "assets": [
+          {
+            "name": "TTC_Setup_v3.0.0.exe",
+            "size": 270402942,
+            "browser_download_url": "https://github.com/Patoma89/TarkovScope/releases/download/v3.0.0/TTC_Setup_v3.0.0.exe"
+          }
+        ]
+      },
+      {
+        "tag_name": "v2.1.1",
+        "name": "TTC v2.1.1 — Spawns Live Automáticos, Tasas por Mapa & Limpieza",
+        "published_at": "2026-12-02T13:33:53Z",
+        "html_url": "https://github.com/Patoma89/TarkovScope/releases/tag/v2.1.1",
+        "body": "## Novedades en TTC v2.1.1\n\n- **Spawns LIVE Automáticos de Bosses (PvE / PvP):** auto-sincronización silenciosa en segundo plano al iniciar la app y al abrir Bosses desde `eftboss.com` (`json.tarkov.dev`), con soporte completo para `night-factory`, tasas reales por mapa en **Bosses** y **Mapas 2D**, y reflejo exacto de `0%` cuando un boss está desactivado (ej. Kollontay).\n- **Vista de Bosses mejorada:** indicador `Live (HH:MM)` en tiempo real y formateo limpio de escoltas y tácticas de combate.\n- **Limpieza y Calidad:** eliminado UTF-8 BOM de `requirements.txt`, base de datos SQLite inicial sin progreso residual y suite ampliada a **157 pruebas unitarias** aisladas.",
+        "assets": [
+          {
+            "name": "TTC_Setup_v2.1.1.exe",
+            "size": 236993515,
+            "browser_download_url": "https://github.com/Patoma89/TarkovScope/releases/download/v2.1.1/TTC_Setup_v2.1.1.exe"
+          }
+        ]
+      },
+      {
+        "tag_name": "v2.1.0",
+        "name": "TTC v2.1.0 — Checklist Pre-Raid, Atajo Global Ctrl+Alt+T & Mejoras UI",
+        "published_at": "2026-11-25T13:50:07Z",
+        "html_url": "https://github.com/Patoma89/TarkovScope/releases/tag/v2.1.0",
+        "body": "## Novedades en TTC v2.1.0 (Quality of Life)\n\n- **Checklist Pre-Raid Persistente (Centro de Mando):** 6 ítems base (*Llaves/SICC*, *Médicos/CMS*, *Comida/Agua*, *Munición/Cargadores*, *Granadas/Stims*, *Seguro/Modo de disparo*), ítems personalizados y reinicio en 1 clic.\n- **Atajo Global de Windows (Ctrl+Alt+T) + Botón Pin:** Mostrá u ocultá la ventana al instante desde el juego o el segundo monitor, y fijala Siempre Encima desde el Top HUD.\n- **Centro de Mando Dinámico:** Columnas estiradas automáticamente sin espacios vacíos y 20 misiones disponibles visibles.\n- **Dossiers de Quests Ampliados:** Modal de 1080px en 2 columnas, tipografía más grande y mapa táctico ampliable con Zoom/Pan.\n- **Aislamiento de Tests & Limpieza:** 156 pruebas unitarias aisladas sobre DB temporal y repositorio limpio.",
+        "assets": [
+          {
+            "name": "TTC_Setup_v2.1.0.exe",
+            "size": 236989905,
+            "browser_download_url": "https://github.com/Patoma89/TarkovScope/releases/download/v2.1.0/TTC_Setup_v2.1.0.exe"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+name: Deploy Patoma89 App Center to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate catalog.json from GitHub API
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/generate-catalog.mjs catalog.json
+
+      - name: Check if catalog changed on scheduled run
+        id: check_diff
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const { appendFileSync } = fs;
+            const outFile = process.env.GITHUB_OUTPUT;
+            const setOutput = (k, v) => appendFileSync(outFile, `${k}=${v}\n`);
+
+            async function run() {
+              if (process.env.EVENT_NAME !== "schedule") {
+                setOutput("should_deploy", "true");
+                return;
+              }
+              try {
+                const nextRaw = fs.readFileSync("catalog.json", "utf8");
+                const nextObj = JSON.parse(nextRaw);
+                delete nextObj.generated_at;
+
+                const res = await fetch(`https://patoma89.github.io/catalog.json?t=${Date.now()}`);
+                if (!res.ok) {
+                  setOutput("should_deploy", "true");
+                  return;
+                }
+                const liveObj = await res.json();
+                delete liveObj.generated_at;
+
+                const same = JSON.stringify(liveObj) === JSON.stringify(nextObj);
+                console.log("Scheduled catalog unchanged:", same);
+                setOutput("should_deploy", same ? "false" : "true");
+              } catch (err) {
+                console.log("Diff check fallback to deploy:", err.message);
+                setOutput("should_deploy", "true");
+              }
+            }
+            run();
+          '
+
+      - name: Prepare _site directory
+        if: steps.check_diff.outputs.should_deploy == 'true'
+        run: |
+          mkdir -p _site
+          cp index.html catalog.json _site/
+          touch _site/.nojekyll
+
+      - name: Configure Pages
+        if: steps.check_diff.outputs.should_deploy == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: steps.check_diff.outputs.should_deploy == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: steps.check_diff.outputs.should_deploy == 'true'
+        uses: actions/deploy-pages@v4
