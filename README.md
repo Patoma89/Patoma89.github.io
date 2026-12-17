@@ -4,10 +4,11 @@ Centro de aplicaciones web para el portafolio de **[@Patoma89](https://github.co
 
 - **100% estático y 0% telemetría:** sin dependencias externas ni trackers.
 - **Sincronización automática sin límites de API:** el workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) ejecuta [`scripts/generate-catalog.mjs`](scripts/generate-catalog.mjs) cada 30 minutos (con `GITHUB_TOKEN`) para generar `catalog.json` con todas las releases y metadatos actualizados y desplegarlo en GitHub Pages cuando hay cambios. El botón **Refrescar** en la interfaz además permite consultar la API en vivo de forma manual.
-- **Apps curadas incluidas (5):**
+- **Apps curadas incluidas (6):**
   - **TuningPulse** (`Patoma89/tunigpulse`) — Optimizador Hardware-Aware, Laboratorio Pro & BIOS, Benchmark v3 y diagnóstico de red integrado (NetPulse).
   - **MediaPulse** (`Patoma89/mediapulse`) — Conversor de video y audio local-first con FFmpeg y aceleración GPU.
   - **ErasePulse** (`Patoma89/erasepulse`) — Desinstalador limpio, forense y 100% reversible para Windows con Sibling Publisher Guard y Cazador de Sobras.
+  - **TaskPulse** (`Patoma89/taskpulse`) — Monitor de sistema y administrador de tareas nativo para Windows en Rust + GPUI (0% telemetría, licencia MIT).
   - **SteamScope** (`Patoma89/SteamScope`) — Monitor de precios Steam en USD/ARS con Watchlist y Changuito.
   - **TarkovScope (TTC)** (`Patoma89/TarkovScope`) — Tactical Tarkov Companion con Spawns LIVE, Bosses & Enemies v3.0, Icebreaker/Terminal y Gunsmith Studio.
 
