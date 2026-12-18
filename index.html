@@ -1160,32 +1160,41 @@
         suite: 'Suite Pulse',
         category: 'Sistema & Red',
         platform: 'Windows x64',
-        version: 'v0.1.0',
-        sizeLabel: '27.8 MB Portable',
-        updated: '17 Dic 2026',
+        version: 'v0.2.0',
+        sizeLabel: '29.5 MB Portable',
+        updated: '18 Dic 2026',
         license: 'MIT • 0% telemetría',
         accentVar: '--accent-1',
         webUrl: 'https://patoma89.github.io/taskpulse/',
-        primaryDownloadUrl: 'https://github.com/Patoma89/taskpulse/releases/download/v0.1.0/TaskPulse-v0.1.0-portable-win64.exe',
+        primaryDownloadUrl: 'https://github.com/Patoma89/taskpulse/releases/download/v0.2.0/TaskPulse-v0.2.0-portable-win64.exe',
         primaryDownloadLabel: 'Descargar Portable',
-        shortDesc: 'Monitor de sistema y administrador de tareas nativo en Rust + GPUI con telemetría 60 FPS, SCM, Restart Manager e historial de 15 min.',
-        tagline: 'Rust + GPUI (WinUI 3 Fluent): procesos agrupados con EcoQoS, DXGI GPU, servicios Win32, puertos TCP/UDP, archivos bloqueados y reglas.',
-        stack: ['Rust', 'GPUI', 'Win32 Nativo', 'DXGI'],
+        shortDesc: 'Monitor de sistema y administrador de tareas nativo en Rust + GPUI con PawnIO opcional, NVMe SMART, bandeja Win32 e historial fluido a 60 FPS.',
+        tagline: 'Rust + GPUI (WinUI 3 Fluent): temperaturas DTS/RAPL/MCHBAR vía PawnIO opcional, NVMe SMART, panel rápido en bandeja, servicios SCM y reglas.',
+        stack: ['Rust', 'GPUI', 'Win32 Nativo', 'DXGI', 'PawnIO (Opc.)'],
         highlights: [
-          'Procesos agrupados con menú contextual Win32 (Finalizar árbol, Suspender/Reanudar, EcoQoS, Prioridad) e Inspector de firma PE.',
-          'Rendimiento GPU/CPU por núcleo a 60 FPS, unidades de red en vivo MB/s o Mbps y umbrales térmicos.',
-          'Servicios SCM con cambio de tipo de inicio, notas y anclaje + Restart Manager para detectar archivos bloqueados.',
-          'Historial multi-métrica escalonado de 15 min, reglas automáticas por programa y licencia 100% MIT sin telemetría.'
+          'Soporte opcional clean-room para PawnIO: temperatura DTS por núcleo, potencia RAPL (Watts), voltaje VID, chipset PCH y tiempos reales de RAM.',
+          'Rendimiento GPU/CPU por núcleo a 60 FPS, salud NVMe SMART en vivo (Decimal/Hex), SMBIOS DIMMs y adaptadores IPv4/IPv6.',
+          'Bandeja del sistema nativa Win32 con tarjeta flotante al pasar el puntero y panel rápido interactivo con clic derecho.',
+          'Historial continuo a 60 FPS de 15 min, Configuración WinUI 3 con scroll-spy, Restart Manager y licencia 100% MIT sin telemetría.'
         ],
         downloads: [
           {
             label: 'Portable Windows (.exe)',
-            detail: 'TaskPulse-v0.1.0-portable-win64.exe',
-            size: '27.8 MB',
-            url: 'https://github.com/Patoma89/taskpulse/releases/download/v0.1.0/TaskPulse-v0.1.0-portable-win64.exe'
+            detail: 'TaskPulse-v0.2.0-portable-win64.exe',
+            size: '29.5 MB',
+            url: 'https://github.com/Patoma89/taskpulse/releases/download/v0.2.0/TaskPulse-v0.2.0-portable-win64.exe'
           }
         ],
         changelog: [
+          {
+            ver: 'v0.2.0',
+            date: '18 Dic 2026',
+            notes: [
+              'Integración opcional clean-room de PawnIO (temperaturas DTS por núcleo, RAPL, VID, chipset PCH y tiempos MCHBAR de RAM) sin código GPL/LGPL en el repo.',
+              'Rendimiento Detalles ampliado con CPUID/microcódigo/C-States, matriz SMBIOS, salud NVMe SMART en vivo y GPU DXGI + NVML.',
+              'Bandeja nativa Win32 con tarjeta hover y panel rápido, Historial continuo a 60 FPS y Configuración renovada estilo WinUI 3.'
+            ]
+          },
           {
             ver: 'v0.1.0',
             date: '17 Dic 2026',
